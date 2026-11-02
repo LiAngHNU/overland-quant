@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "description": "素材来源与授权清单 — 抖音商用版权敏感，请确保所有素材可商用",
+  "assets": {
+    "svg": [],
+    "audio": [],
+    "images": [],
+    "fonts": [
+      {
+        "file": "fonts/inter-var.woff2",
+        "source": "https://rsms.me/inter/",
+        "license": "OFL-1.1",
+        "commercialUse": true,
+        "notes": "Inter 字体，SIL Open Font License"
+      }
+    ]
+  },
+  "guidelines": {
+    "svg": "静态装饰性 SVG 放此目录，用 staticFile() 引用。确保无版权争议。",
+    "audio": "音效和 BGM 放此目录。抖音对音乐版权严格，建议使用无版权音乐或自制音效。",
+    "images": "图片素材放此目录。车辆图片需确保有商用授权。",
+    "fonts": "自定义字体放此目录。使用 @remotion/fonts 的 loadFont() 加载。"
+  }
+}
