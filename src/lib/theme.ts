@@ -61,3 +61,16 @@ export const springPresets = {
 } as const;
 
 export type SpringPreset = keyof typeof springPresets;
+
+// ── 标注组件专用颜色和字体 ──
+export const COLORS = {
+  gradientHighlight: "linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)",
+  textPrimary: "#FFFFFF",
+  textSecondary: "#A0A0B0",
+  lineStroke: "rgba(200, 200, 220, 0.6)",
+  lineHighlight: "#667eea",
+} as const;
+
+export const FONTS = {
+  number: "Inter, -apple-system, sans-serif",
+} as const;
