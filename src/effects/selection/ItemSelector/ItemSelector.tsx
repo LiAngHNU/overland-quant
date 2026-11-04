@@ -46,8 +46,8 @@ export const ItemSelector: React.FC<ItemSelectorProps> = ({
   frameBorderWidth = 8,
   frameBorderRadius = 20,
   cycles = 2,
-  frameBorderGradient = "linear-gradient(90deg, #FFD700, #FF8C00)",
-  arrowColor = "#FFD700",
+  frameBorderGradient = "linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)",
+  arrowColor = "#667eea",
 }) => {
   const frame = useCurrentFrame();
   const isHorizontal = direction === "horizontal";
@@ -377,23 +377,53 @@ export const ItemSelector: React.FC<ItemSelectorProps> = ({
             borderRadius: 12,
           }}
         />
-        {/* 名称标签 */}
+        {/* 主标题 + 副标题 */}
         <div
           style={{
             position: "absolute",
-            bottom: isHorizontal ? -36 : undefined,
-            right: !isHorizontal ? -36 : undefined,
+            bottom: isHorizontal ? -60 : undefined,
+            right: !isHorizontal ? -60 : undefined,
             ...(isHorizontal
               ? { left: 0, textAlign: "center" }
               : { top: 0, textAlign: "center", writingMode: "vertical-rl" }),
-            color: colors.text,
-            fontSize: 22,
-            fontWeight: isTarget ? "bold" : "normal",
-            textShadow: "0 2px 8px rgba(0,0,0,0.8)",
-            whiteSpace: "nowrap",
+            display: "flex",
+            flexDirection: isHorizontal ? "column" : "row",
+            alignItems: "center",
+            gap: isHorizontal ? 4 : 8,
+            zIndex: 20, // 确保文字在选择框（zIndex: 2）和图片（zIndex: 5/10）上方
           }}
         >
-          {item.name}
+          {/* 主标题：白色粗体大字 */}
+          <span
+            style={{
+              color: "#FFFFFF",
+              fontSize: 32,
+              fontWeight: 900,
+              fontFamily: "Inter, -apple-system, sans-serif",
+              textShadow: "0 2px 12px rgba(0,0,0,0.9)",
+              whiteSpace: "nowrap",
+              letterSpacing: "0.02em",
+            }}
+          >
+            {item.mainText}
+          </span>
+          {/* 副标题：渐变色小字 */}
+          <span
+            style={{
+              fontSize: 24,
+              fontWeight: 700,
+              fontFamily: "Inter, -apple-system, sans-serif",
+              background: frameBorderGradient,
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+              textShadow: "0 2px 8px rgba(0,0,0,0.6)",
+              whiteSpace: "nowrap",
+              letterSpacing: "0.01em",
+            }}
+          >
+            {item.subText}
+          </span>
         </div>
       </div>
     );

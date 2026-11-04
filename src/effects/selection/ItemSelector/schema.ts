@@ -17,8 +17,10 @@ export const ItemSelectorItemSchema = z.object({
   id: z.string(),
   /** 图片路径（使用 staticFile() 或完整 URL） */
   image: z.string(),
-  /** 名称 / 标签 */
-  name: z.string(),
+  /** 主标题（白色粗体大字） */
+  mainText: z.string(),
+  /** 副标题（渐变色小字） */
+  subText: z.string(),
 });
 
 export type ItemSelectorItem = z.infer<typeof ItemSelectorItemSchema>;
@@ -58,9 +60,9 @@ export const ItemSelectorPropsSchema = z.object({
   /** 选择框边框渐变色（CSS gradient 或纯色） */
   frameBorderGradient: z
     .string()
-    .default("linear-gradient(90deg, #FFD700, #FF8C00)"),
+    .default("linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)"),
   /** 箭头颜色 */
-  arrowColor: z.string().default("#FFD700"),
+  arrowColor: z.string().default("#667eea"),
 });
 
 export type ItemSelectorProps = z.infer<typeof ItemSelectorPropsSchema>;
@@ -79,8 +81,8 @@ export const ITEM_SELECTOR_DEFAULTS: ItemSelectorProps = {
   frameBorderWidth: 8,
   frameBorderRadius: 20,
   cycles: 1,
-  frameBorderGradient: "linear-gradient(90deg, #FFD700, #FF8C00)",
-  arrowColor: "#FFD700",
+  frameBorderGradient: "linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)",
+  arrowColor: "#667eea",
 };
 
 /**

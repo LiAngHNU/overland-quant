@@ -25,22 +25,26 @@ export const itemSelectorDemo: ItemSelectorProps = {
     {
       id: "vehicle-a",
       image: staticFile("assets/images/photo-1.png"),
-      name: "Ford Bronco",
+      mainText: "Ford",
+      subText: "Bronco",
     },
     {
       id: "vehicle-b",
       image: staticFile("assets/images/photo-2.png"),
-      name: "Jeep Wrangler",
+      mainText: "Jeep",
+      subText: "Wrangler",
     },
     {
       id: "vehicle-c",
       image: staticFile("assets/images/photo-3.png"),
-      name: "Mercedes G-Class",
+      mainText: "Mercedes",
+      subText: "G-Class",
     },
     {
       id: "vehicle-d",
       image: staticFile("assets/images/photo-4.png"),
-      name: "Hummer H1",
+      mainText: "Hummer",
+      subText: "H1",
     },
   ],
   targetIndex: 3, // ← 修改这里选择最终选中的车型（0-3）
@@ -54,6 +58,6 @@ export const itemSelectorDemo: ItemSelectorProps = {
   frameBorderWidth: 8,
   frameBorderRadius: 20,
   cycles: 1,
-  frameBorderGradient: "linear-gradient(90deg, #FFD700, #FF8C00)",
-  arrowColor: "#FFD700",
+  frameBorderGradient: "linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)",
+  arrowColor: "#667eea",
 };
