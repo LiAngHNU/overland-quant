@@ -1,6 +1,13 @@
 import React from "react";
 import { Composition } from "remotion";
-import { LineChartPreview, PieChartPreview } from "./compositions/EffectPreviews";
+import {
+  LineChartPreview,
+  PieChartPreview,
+  ItemSelectorPreview,
+  ChapterTitlePreview,
+  DimensionLinePreview,
+  AngleArcPreview,
+} from "./compositions/EffectPreviews";
 import { Episode } from "./compositions/Episode";
 import { Episode000Script } from "./episodes/000-template/script";
 
@@ -21,6 +28,38 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="PieChart"
         component={PieChartPreview}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        fps={VIDEO_FPS}
+        durationInFrames={90}
+      />
+      <Composition
+        id="ItemSelector"
+        component={ItemSelectorPreview}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        fps={VIDEO_FPS}
+        durationInFrames={790}
+      />
+      <Composition
+        id="ChapterTitle"
+        component={ChapterTitlePreview}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        fps={VIDEO_FPS}
+        durationInFrames={150}
+      />
+      <Composition
+        id="DimensionLine"
+        component={DimensionLinePreview}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        fps={VIDEO_FPS}
+        durationInFrames={90}
+      />
+      <Composition
+        id="AngleArc"
+        component={AngleArcPreview}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
         fps={VIDEO_FPS}
