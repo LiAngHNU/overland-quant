@@ -1,5 +1,39 @@
 node_modules/
-out/
 dist/
 *.log
 .DS_Store
+
+# ── 媒体不入库 ──────────────────────────────────────────────
+# 仓库只跟踪「代码 + 脚本(JSON) + 文档(MD)」：
+# 素材/成片留在本地（out/<类型>/<期>/scene-XX/asset/ 与 scene-XX/*.png），
+# 字体留在 common/assets/fonts/。二进制一旦进了 git 历史就很难瘦身，所以默认全挡。
+# 确实要提交某个媒体文件时用 git add -f <path>。
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.avif
+*.gif
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.ttf
+*.otf
+*.woff
+*.woff2
+
+# 归档旧产物 / 核对图：本地留档用，不进历史
+out/_archive/
+out/_preview/
+
+# 渲染过程的临时缓存与 Office 锁文件
+out/**/.cache/
+out/**/~$*
+
+# yt-dlp 的站点登录凭据 —— 是密钥，绝不入版本库。
+common/cookies/
+
+# Remotion publicDir 下的 scene 素材缓存：由 materializeAssets 自动落地，可随时重建。
+common/assets/scenes/

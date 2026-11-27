@@ -10,15 +10,8 @@
     "moduleResolution": "node",
     "resolveJsonModule": true,
     "outDir": "./dist",
-    "rootDir": ".",
-    "baseUrl": ".",
-    "paths": {
-      "@/*": ["src/*"],
-      "@effects/*": ["src/effects/*"],
-      "@blocks/*": ["src/blocks/*"],
-      "@lib/*": ["src/lib/*"]
-    }
+    "rootDir": "."
   },
-  "include": ["src/**/*", "scripts/**/*", "remotion.config.ts"],
-  "exclude": ["node_modules", "out", "dist"]
+  "include": ["src/**/*", "common/**/*", "remotion.config.ts"],
+  "exclude": ["node_modules", "dist"]
 }
