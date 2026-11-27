@@ -10,11 +10,19 @@
 
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { LineChart } from "../effects/charts/LineChart";
-import { lineChartDemo } from "../effects/charts/LineChart/demo";
-import { PieChart } from "../effects/charts/PieChart";
-import { pieChartDemo } from "../effects/charts/PieChart/demo";
-import { colors } from "../lib/theme";
+import { LineChart } from "../../common/motion_effect/charts/LineChart";
+import { lineChartDemo } from "../../common/motion_effect/charts/LineChart/demo";
+import { PieChart } from "../../common/motion_effect/charts/PieChart";
+import { pieChartDemo } from "../../common/motion_effect/charts/PieChart/demo";
+import { ItemSelector } from "../../common/motion_effect/selection/ItemSelector";
+import { itemSelectorDemo } from "../../common/motion_effect/selection/ItemSelector/demo";
+import { ChapterTitle } from "../../common/motion_effect/text/ChapterTitle";
+import { chapterTitleDemo } from "../../common/motion_effect/text/ChapterTitle/demo";
+import { DimensionLine } from "../../common/motion_effect/metrics/DimensionLine";
+import { dimensionLineDemo } from "../../common/motion_effect/metrics/DimensionLine/demo";
+import { AngleArc } from "../../common/motion_effect/metrics/AngleArc";
+import { angleArcDemo } from "../../common/motion_effect/metrics/AngleArc/demo";
+import { colors } from "../../common/lib/theme";
 
 /**
  * 通用 Effect 预览包装器。
@@ -77,6 +85,50 @@ export const PieChartPreview: React.FC = () => {
       }}
     >
       <PieChart {...pieChartDemo} />
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * ItemSelector 预览专用组件。
+ */
+export const ItemSelectorPreview: React.FC = () => {
+  return (
+    <AbsoluteFill style={{ backgroundColor: colors.bg }}>
+      <ItemSelector {...itemSelectorDemo} />
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * ChapterTitle 预览专用组件。
+ */
+export const ChapterTitlePreview: React.FC = () => {
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000000" }}>
+      <ChapterTitle {...chapterTitleDemo} />
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * DimensionLine 预览专用组件。
+ */
+export const DimensionLinePreview: React.FC = () => {
+  return (
+    <AbsoluteFill style={{ backgroundColor: colors.bg }}>
+      <DimensionLine {...dimensionLineDemo} />
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * AngleArc 预览专用组件。
+ */
+export const AngleArcPreview: React.FC = () => {
+  return (
+    <AbsoluteFill style={{ backgroundColor: colors.bg }}>
+      <AngleArc {...angleArcDemo} />
     </AbsoluteFill>
   );
 };

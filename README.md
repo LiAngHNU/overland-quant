@@ -1,76 +1,73 @@
 # overland-quant
 
-越野车改装量化分析 — Remotion 程序化视频生成工程。
+越野车改装量化分析 —— Remotion 程序化出图 / 出片工程。
 
-## 项目用途
+## 一句话架构
 
-将每期视频拆成 **数据 + 编排 + 模板** 三层：
+**内容在 `out/`，能力在 `common/`，挂号在 `src/`。**
 
-| 层 | 目录 | 职责 |
+| 目录 | 职责 | 什么时候改它 |
 |---|---|---|
-| 数据 | `episodes/<id>/data/*.json` | 纯 JSON，描述本幕要展示的数字、文案、CTA |
-| 编排 | `episodes/<id>/script.tsx` | 用 `<Series>` 组装幕顺序，把 JSON 传给对应 Block |
-| 模板 | `effects/` + `blocks/` | 可参数化的动效单元和业务积木，不含业务语义 |
+| `out/` | 每期节目的数据树：`project.json` + 每个 scene 的 `script/scene.json` + 素材 + 成片。另有两份全局配置 `out/post/theme.json`、`out/video/theme.json` | 写新的一页 / 调配色字号 / 换素材 —— **日常 90% 的改动都在这里** |
+| `common/` | 公共可复用能力：素材库（`assets/`）、动效（`motion_effect/`）、图文模板引擎（`post_engine/`）、通用工具（`lib/`）、脚本（`scripts/`） | 加一种新元素、加一个新动效、改渲染脚本 |
+| `src/` | 只有 Remotion 入口和组合注册表（`Root.tsx` + `compositions/`） | 加一种新的 composition（很少） |
+| `node_modules/` | npm 依赖。**不能删**：Remotion 的无头浏览器/合成器二进制在这里 | 不碰 |
 
-**理想状态：新增一期视频只写 `episodes/` 下的文件，不改 `effects/` 和 `blocks/`。**
-
-## 目录职责
+数据流：
 
 ```
-src/
-├── lib/            # 全局工具：主题、字体、动画封装、安全区、音效
-├── effects/        # 可参数化动效单元（按数据形状分：charts / mechanical / selection / text / transitions）
-├── blocks/         # 一整幕的业务拼装（HookBlock / DataCompareBlock / ExplainBlock / CTABlock）
-├── episodes/       # 每期视频的数据 + 编排
-├── compositions/   # Remotion Composition 注册（EffectPreviews / Episode）
-public/             # 静态素材（SVG / 音频 / 图片 / 字体），用 staticFile() 引用
-scripts/            # 批量渲染 & 数据校验脚本
-out/                # 渲染产物（gitignore）
+out/post/<期>/scene-XX/script/scene.json   ← 你编辑的「这一页写什么」
+        │  import（webpack 顺 import 图取文件，改 JSON 即热更）
+        ▼
+common/post_engine/templates/index.ts      ← 注册表：把 JSON 变成 Studio 组合
+        ▼
+src/Root.tsx                               ← 挂号：post-<期>-scene-01 / post-<期>-scene-02 …
+        ▼
+common/post_engine/layouts.tsx             ← 版式引擎（读 out/post/theme.json 的默认值）
+        ▼
+out/post/<期>/scene-XX/scene-XX-v{N.M}.png ← common/scripts/render-post.ts 的产物
 ```
-
-## 视频规格
-
-- **横屏**：`width={1920}` `height={1080}` `fps={30}`
-- 所有 Composition 默认此规格
-
-## Remotion 约束清单（必须遵守）
-
-1. **所有动画由 `useCurrentFrame()` 驱动**
-   - ❌ 禁止 CSS `@keyframes`
-   - ❌ 禁止 Tailwind `animate-*` 类
-   - ❌ 禁止 R3F 的 `useFrame()`
-
-2. **图片用 `<Img>` 组件**（来自 `remotion`），不用原生 `<img>`
-
-3. **`interpolate` 一律加 `extrapolateRight: 'clamp'`**
-   - 使用 `src/lib/animation.ts` 封装的统一函数
-
-4. **逐帧局部驱动的机械部件用参数化 React/SVG 组件**，不用位图
-
-5. **静态装饰素材放 `public/`，用 `staticFile()` 引用**
-
-## 模板设计约定
-
-- 每个 `effects/<category>/<Name>/` 必须自带：
-  - `schema.ts` — zod schema + TS 类型
-  - `demo.ts` — 演示数据，供 `EffectPreviews.tsx` 注册预览 Composition
-  - `<Name>.tsx` — 纯参数化组件，不含业务语义
-- Composition id 用 **PascalCase**，如 `BarChartRace`、`VehicleSelector`、`Episode001`
 
 ## 快速开始
 
 ```bash
 npm install
-npm run studio        # 启动 Remotion Studio 预览
-npm run validate      # zod 校验 episodes 数据
-npm run render        # 批量渲染
+npm run studio                 # 打开 Remotion Studio 预览所有组合
+npm run render:post -- --scene 1 --promote    # 渲第 1 页图文并定稿
+npm run preview:template -- --all             # 只出核对图（out/_preview/）
+npm run render -- --list                      # 列出视频项目
 ```
 
-## 新增一期视频
+`npm run <script> -- <flag>` 里的 `--` 不能省，否则 flag 会被 npm 吃掉。
 
-1. 复制 `src/episodes/000-template/` → `src/episodes/<NNN>-<slug>/`
-2. 填写 `meta.json`（标题、封面帧、抖音文案、话题、总帧数）
-3. 在 `data/` 下放对应幕的 JSON 数据
-4. 在 `script.tsx` 里用 `<Series>` 编排幕顺序
-5. 在 `src/Root.tsx` 注册新 Composition
-6. `npm run validate` 检查数据 → `npm run studio` 预览 → `npm run render` 输出
+仓库不跟踪任何媒体（png/mp4/ttf 全在 `.gitignore` 里），新克隆需自己放入
+`common/assets/fonts/NotoSansSC.ttf`，否则中文全是豆腐块 —— 详见 `common/assets/README.md`。
+
+## 新增一期图文
+
+1. 建目录：`out/post/<期号>-<slug>/project.json` + 每页一个 `scene-XX/script/scene.json`（结构见 `out/README.md`）。
+2. 素材丢进 `scene-XX/asset/asset-01.png`，在 JSON 里写 `"src": "asset/asset-01.png"`。
+3. 在 `common/post_engine/templates/index.ts` 的 `hi4tScenes`（或新写一份同结构的注册数组）里登记这一页。
+4. `npm run studio` → 出现 `post-<期号>-<slug>-scene-XX`；改 JSON 即时热更。
+5. 满意后 `npm run render:post -- --scene N --promote`。
+
+字段含义与可填值见 `out/post/CONTRACT.md`。
+
+## Remotion 约束清单（必须遵守）
+
+1. **所有动画由 `useCurrentFrame()` 驱动** —— 禁止 CSS `@keyframes`、禁止 `animate-*` 工具类、禁止 `useFrame()`。
+2. **图片用 `<Img>`（来自 `remotion`）**，不用原生 `<img>`。
+3. **`interpolate` 一律加 `extrapolateRight: "clamp"`** —— 用 `common/lib/animation.ts` 的封装函数。
+4. **静态素材一律走 `staticFile()`**，路径相对 `common/assets/`（由 `remotion.config.ts` 的 `Config.setPublicDir` 指定）。
+   scene 本地素材不手工维护：`asset/…` 引用会在渲染时自动落地到 `common/assets/scenes/<slug>/<sceneId>/`。
+   ⚠️ 出图空白先查这两处：① scene.json 里写成仓库路径（`out/post/…/asset/x.png`）不会被改写，Studio 只允许读 publicDir 内部的文件；
+   ② 改过 `remotion.config.ts` 的 publicDir 必须**重启 Studio** 才生效（启动时只读一次），否则连字体都会 404。
+5. **禁止硬编码颜色**：视频侧引用 `common/lib/theme.ts`（真源 `out/video/theme.json`），图文侧引用 `common/post_engine/theme.ts`（真源 `out/post/theme.json`）。
+6. **中文字体**由页面组件 `delayRender` 等待 `common/lib/fonts.ts` 的 `loadCjkFont()` 完成。
+
+## 各目录的说明文档
+
+- `out/README.md` —— 期/scene 的目录约定、版本与定稿规则、命令
+- `out/post/CONTRACT.md` · `out/video/CONTRACT.md` —— 两份数据契约逐字段说明
+- `common/README.md` —— 公共能力层导航
+- `out/video/EDIT-SPEC.md` —— 剪映（CapCut 5.9）合成流程
