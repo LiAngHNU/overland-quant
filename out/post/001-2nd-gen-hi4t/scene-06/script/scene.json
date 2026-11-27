@@ -1,0 +1,17 @@
+{
+  "type": "comparison",
+  "chapter": "劣势 · 空间 / 成本",
+  "dir": "col",
+  "left": {
+    "label": "9HAT 太长",
+    "desc": "变速箱本就吃掉纵向空间。",
+    "mark": "!",
+    "tone": "red"
+  },
+  "right": {
+    "label": "再加 P3 总成更长",
+    "desc": "挤压二排腿部空间，并推高成本。",
+    "mark": "!",
+    "tone": "red"
+  }
+}

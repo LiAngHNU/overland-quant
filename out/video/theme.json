@@ -1,0 +1,64 @@
+{
+  "_说明": "视频全局配置（唯一真源）。改这里 = Root.tsx 里所有组合的尺寸/帧率、以及所有动效的配色字号同时跟着走。",
+
+  "canvas": {
+    "_说明": "主输出画幅。Root.tsx 的 width/height/fps 直接读这三个值；改 fps 会让所有按帧写的动画时长变化（30fps 下 90 帧 = 3 秒）。",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+
+  "safeAreas": {
+    "_说明": "安全区参考。竖屏发布（抖音/小红书）时把内容收进这块矩形，否则会被头像、互动按钮、文案条盖住。",
+    "tiktokPortrait": {
+      "width": 1080,
+      "height": 1920,
+      "top": 180,
+      "bottom": 300,
+      "side": 40,
+      "content": { "top": 180, "bottom": 1620, "left": 40, "right": 1040 }
+    },
+    "landscapeToPortraitGuide": {
+      "_说明": "横屏 1920×1080 里「竖屏能保住」的中央区域宽度算法：width = 画布高 × 9 / 16。",
+      "fromHeight": true
+    }
+  },
+
+  "colors": {
+    "_说明": "通用调色板，动效组件从这里取色（common/motion_effect/**）。bg 是深蓝底，primary 是琥珀金，accent 是绿。",
+    "bg": "#0F172A",
+    "bgAlt": "#1E293B",
+    "primary": "#F59E0B",
+    "primaryLight": "#FCD34D",
+    "accent": "#10B981",
+    "danger": "#EF4444",
+    "text": "#F8FAFC",
+    "textMuted": "#94A3B8",
+    "border": "#334155",
+    "white": "#FFFFFF",
+    "black": "#000000"
+  },
+
+  "annotationColors": {
+    "_说明": "标注类动效（尺寸线/角度弧）专用：紫蓝渐变高亮 + 弱化文字。",
+    "gradientHighlight": "linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "#A0A0B0",
+    "lineStroke": "rgba(200, 200, 220, 0.6)",
+    "lineHighlight": "#667eea",
+    "numberFont": "Inter, -apple-system, sans-serif"
+  },
+
+  "fontSizes": { "xs": 20, "sm": 28, "md": 36, "lg": 48, "xl": 64, "xxl": 96, "hero": 128 },
+
+  "spacing": { "xs": 8, "sm": 16, "md": 24, "lg": 40, "xl": 64, "xxl": 96 },
+
+  "springPresets": {
+    "_说明": "spring() 的预设手感。damping 越大越「黏」，stiffness 越大越「弹」。动效里用 springPresets 名字取用。",
+    "gentle": { "damping": 200, "stiffness": 80, "mass": 1 },
+    "default": { "damping": 80, "stiffness": 120, "mass": 0.5 },
+    "snappy": { "damping": 20, "stiffness": 200, "mass": 0.3 },
+    "slow": { "damping": 300, "stiffness": 50, "mass": 2 },
+    "bounce": { "damping": 10, "stiffness": 150, "mass": 0.8 }
+  }
+}

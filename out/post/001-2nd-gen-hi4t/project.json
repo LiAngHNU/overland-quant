@@ -1,0 +1,48 @@
+{
+  "slug": "hi4-t-2nd-gen",
+  "title": "二代 Hi4-T 深度展望",
+  "format": "rednote_9x16",
+  "type": "post",
+  "scenes": [
+    {
+      "id": "scene-01",
+      "label": "封面",
+      "type": "template"
+    },
+    {
+      "id": "scene-02",
+      "label": "优势·P3 电机三优点",
+      "type": "template"
+    },
+    {
+      "id": "scene-03",
+      "label": "优势·动力",
+      "type": "data"
+    },
+    {
+      "id": "scene-04",
+      "label": "优势·平顺",
+      "type": "comparison"
+    },
+    {
+      "id": "scene-05",
+      "label": "优势·馈电",
+      "type": "magazine"
+    },
+    {
+      "id": "scene-06",
+      "label": "劣势·空间/成本",
+      "type": "comparison"
+    },
+    {
+      "id": "scene-07",
+      "label": "劣势·标定/热管理",
+      "type": "magazine"
+    },
+    {
+      "id": "scene-08",
+      "label": "结尾",
+      "type": "ending"
+    }
+  ]
+}

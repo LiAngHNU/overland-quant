@@ -1,0 +1,93 @@
+{
+  "type": "template",
+  "elements": [
+    { "kind": "header", "content": "OVERLAND QUANT | TECH CHAT", "tracking": 0.4 },
+    { "kind": "pagenum" },
+    {
+      "kind": "title",
+      "segments": [
+        { "t": "多一个 ", "role": "primary", "level": "light", "metal": true },
+        { "t": "P3", "role": "secondary", "level": "mid" },
+        { "t": " 电机", "role": "primary", "level": "light", "metal": true },
+        { "t": "\n 换来哪些", "role": "primary", "level": "light", "metal": true },
+        { "t": " 优点 ", "role": "tertiary", "level": "light" },
+        { "t": "？", "role": "primary", "level": "mid", "metal": true }
+      ],
+      "span": { "from": { "row": 1, "col": 1 }, "to": { "row": 1, "col": 3 } },
+      "height": 165,
+      "color": "primary",
+      "level": "light",
+      "emphasis": { "bold": true, "italic": true }
+    },
+    {
+      "kind": "image",
+      "src": "asset/asset-01.png",
+      "span": { "from": { "row": 2, "col": 0.75 }, "to": { "row": 3, "col": 3.25 } },
+      "fit": "cover"
+    },
+    {
+      "kind": "body",
+      "segments": [
+        { "t": " 重点不在功率，", "role": "primary", "level": "light" },
+        { "t": "而在分工", "role": "tertiary", "level": "light" },
+        { "t": "：发电与驱动，从此各干各的。", "role": "primary", "level": "light" }
+      ],
+      "span": { "from": { "row": 4.05, "col": 1 }, "to": { "row": 4.05, "col": 3 } },
+      "height": 46,
+      "color": "primary",
+      "level": "light",
+      "emphasis": { "bold": true, "italic": true },
+      "opacity": 0.85
+    },
+    {
+      "kind": "feature",
+      "span": { "from": { "row": 4.25, "col": 1 }, "to": { "row": 5.5, "col": 3 } },
+      "indexSize": 30,
+      "titleSize": 72,
+      "bodySize": 38,
+      "valueSize": 54,
+      "pad": 36,
+      "accent": "secondary",
+      "items": [
+        {
+          "index": "01",
+          "label": "MORE TORQUE",
+          "title": "动力更强",
+          "titleSegments": [
+            { "t": "动力", "role": "primary", "level": "light", "metal": true },
+            { "t": "更强", "role": "tertiary", "level": "light" }
+          ],
+          "body": "P3 装在变速器输出轴上，和 P2 各走一条独立回路。加速时发动机、P2、P3 能同时往轮端出力，扭矩直接叠加，不必为了腾出电机去发电而牺牲驱动力。",
+          "value": "三源并联",
+          "valueLabel": "ENGINE + P2 + P3"
+        },
+        {
+          "index": "02",
+          "label": "NO TORQUE GAP",
+          "title": "换挡更顺",
+          "titleSegments": [
+            { "t": "换挡", "role": "primary", "level": "light", "metal": true },
+            { "t": "更顺", "role": "tertiary", "level": "light" }
+          ],
+          "body": "升挡瞬间发动机必须断油卸载，轮端会出现一段扭矩空洞。P3 与发动机解耦，离合分离的那几百毫秒仍由它顶住输出轴，挡位切换几乎感知不到。",
+          "value": "不断力",
+          "valueLabel": "SEAMLESS SHIFT"
+        },
+        {
+          "index": "03",
+          "label": "KEEP CHARGING",
+          "title": "能耗更低",
+          "titleSegments": [
+            { "t": "能耗", "role": "primary", "level": "light", "metal": true },
+            { "t": "更低", "role": "tertiary", "level": "light" }
+          ],
+          "body": "P2 专职发电、P3 专职驱动，职能分开后不再抢同一台电机。行车过程中就能持续补电，电量维持得住，馈电状态下的动力衰减幅度明显收窄。",
+          "value": "行车补电",
+          "valueLabel": "ON-THE-MOVE CHARGE"
+        }
+      ]
+    },
+    { "kind": "footer", "content": "" }
+  ],
+  "showGrid": false
+}

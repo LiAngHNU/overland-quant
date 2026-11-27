@@ -1,0 +1,17 @@
+{
+  "type": "comparison",
+  "chapter": "优势 · 平顺",
+  "dir": "row",
+  "left": {
+    "label": "单 P2",
+    "desc": "换挡扭矩中断，动力“喘一口气”。",
+    "mark": "x",
+    "tone": "gray"
+  },
+  "right": {
+    "label": "P2 + P3",
+    "desc": "P3 填补扭矩空窗，无缝衔接。",
+    "mark": "check",
+    "tone": "cyan"
+  }
+}

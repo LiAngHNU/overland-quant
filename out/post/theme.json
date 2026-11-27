@@ -1,0 +1,106 @@
+{
+  "_说明": "图文全局配置（唯一真源）。改这里 = 所有图文页同时生效；只想改某一页，就在该页 scene.json 里写同名字段覆盖它。字号单位都是 px（画布是 1620×3366 的绝对像素）。",
+
+  "template": {
+    "_说明": "通用模板引擎（type:\"template\"）的默认画布与配色。scene.json 不写 canvas/colors 时就用这里的值。",
+    "canvas": {
+      "width": 1620,
+      "height": 3366,
+      "bg": "#15181D",
+      "safe": { "top": 0.1, "bottom": 0.15, "left": 0.08, "right": 0.08 },
+      "grid": { "rows": 6, "cols": 3, "gutter": 24 },
+      "_safe说明": "四边内缩比例(0-1)。抖音竖屏：top 让开状态栏+头像，bottom 让开互动按钮和文案，所以 bottom 给得最大。",
+      "_grid说明": "安全区内 rows×cols 网格；坐标 1 基、含起含止，行/列可以写 1.5 这种小数做微调。"
+    },
+    "colors": {
+      "_说明": "三个语义色各三级。primary=正文金属灰(light 最亮，深底/底图上最易读)；secondary=强调竞速红；tertiary=氛围紫。scene.json 里用 role+level 引用，不直接写色值。",
+      "primary": { "deep": "#2E333A", "mid": "#7C838D", "light": "#D6DBE2" },
+      "secondary": { "deep": "#8E0010", "mid": "#E60012", "light": "#FF5A63" },
+      "tertiary": { "deep": "#4A2A66", "mid": "#8B5FBF", "light": "#C79BEA" }
+    },
+    "metalGradient": {
+      "_说明": "metal:true 的文字用的金属光泽渐变，从上到下由亮到暗。改 stop 顺序就能调「抛光银」或「暗钛」。",
+      "stops": ["#F4F7FA 0%", "#D2D8DF 40%", "#969DA6 68%", "#5E646D 100%"]
+    },
+    "overlay": {
+      "_说明": "压暗托版的颜色。scrim=底图遮罩；annotationBand=标注条上方自上渐入的压暗带；featurePanel=卡片托板；hairline/rule=卡片内两种分隔线。",
+      "scrim": "linear-gradient(180deg, rgba(8,10,13,0.78) 0%, rgba(8,10,13,0.42) 38%, rgba(8,10,13,0.16) 62%, rgba(8,10,13,0.55) 100%)",
+      "annotationBand": "linear-gradient(180deg, rgba(8,10,13,0) 0%, rgba(8,10,13,0.4) 30%, rgba(8,10,13,0.82) 100%)",
+      "featurePanel": "linear-gradient(180deg, rgba(10,12,16,0.78) 0%, rgba(10,12,16,0.52) 100%)",
+      "hairline": "rgba(255,255,255,0.16)",
+      "rule": "rgba(255,255,255,0.22)"
+    }
+  },
+
+  "chrome": {
+    "_说明": "页眉/页码/页脚。它们画在安全区之外的页边空白带里，避免和网格首行抢位置。",
+    "headerSize": 32,
+    "headerTracking": 0.35,
+    "pageNumSize": 32,
+    "footerSize": 30,
+    "bandFactor": 0.5,
+    "bandNudgeTop": 20,
+    "bandNudgeBottom": 18,
+    "headerLevel": "light",
+    "footerLevel": "mid",
+    "_bandFactor说明": "页眉纵向位置 = 上边距 × bandFactor（再往上挪 bandNudgeTop）。调大=页眉更靠下。"
+  },
+
+  "text": {
+    "_说明": "title/subtitle/body 三种文本块的行距，以及不写 span 时的流式高度倍数（块高 = height × 倍数）。",
+    "headingLineHeight": 1.08,
+    "bodyLineHeight": 1.5,
+    "flowBodyRows": 3,
+    "flowHeadingRows": 2.3
+  },
+
+  "feature": {
+    "_说明": "多列文本框卡片（feature 元素）的默认值；scene.json 里同名键可逐页覆盖。",
+    "indexSize": 30,
+    "titleSize": 60,
+    "bodySize": 33,
+    "valueSize": 54,
+    "microRatio": 0.72,
+    "pad": 30,
+    "titleLineHeight": 1.08,
+    "bodyLineHeight": 1.62,
+    "bodyLevel": "light",
+    "accent": "secondary",
+    "_microRatio说明": "英文小标签字号 = indexSize × microRatio。卡片顶线粗细固定 5px，底部细线 1px。"
+  },
+
+  "annotation": {
+    "_说明": "底部英文标注条（annotation 元素）的默认值。",
+    "size": 30,
+    "valueRatio": 1.7,
+    "indexRatio": 0.9,
+    "captionExtend": 120,
+    "_captionExtend说明": "标注条上方额外压暗的像素高度，保证小字在亮底图上也读得清。"
+  },
+
+  "magazine": {
+    "_说明": "上一代固定版式（type 为 cover-topgear / magazine / comparison / data / ending）用的 token，画幅 1080×1920。out/post/001 期的 scene-03~08 还在走这套。",
+    "width": 1080,
+    "height": 1920,
+    "font": "'Noto Sans SC', system-ui, -apple-system, sans-serif",
+    "grid": { "marginX": 80, "marginY": 120, "columns": 12, "gutter": 24 },
+    "colors": {
+      "bg": "#FFFFFF",
+      "ink": "#0A111E",
+      "red": "#FF4D4F",
+      "cyan": "#00D4FF",
+      "gray": "#888888",
+      "line": "rgba(10,17,30,0.14)",
+      "stripe": "rgba(10,17,30,0.05)"
+    },
+    "typeScale": {
+      "focus": 168,
+      "data": 148,
+      "title": 104,
+      "subtitle": 68,
+      "body": 46,
+      "label": 34,
+      "micro": 26
+    }
+  }
+}

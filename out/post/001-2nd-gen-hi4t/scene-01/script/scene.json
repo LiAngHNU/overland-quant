@@ -1,0 +1,59 @@
+{
+  "type": "template",
+  "elements": [
+    { "kind": "header", "content": "OVERLAND QUANT | TECH CHAT", "tracking": 0.4 },
+    { "kind": "pagenum" },
+    {
+      "kind": "title",
+      "segments": [
+        { "t": "长城为何死磕", "role": "primary", "level": "light", "metal": true },
+        { "t": "\n 机械四驱？", "role": "tertiary", "level": "mid" }
+      ],
+      "span": { "from": { "row": 1.5, "col": 1 }, "to": { "row": 1.5, "col": 3 } },
+      "height": 220,
+      "color": "primary",
+      "level": "deep",
+      "emphasis": { "bold": true, "italic": true }
+    },
+    {
+      "kind": "subtitle",
+      "segments": [
+        { "t": " 双电机 + 硬连接", "role": "primary", "level": "light", "metal": true },
+        { "t": "\n 二代 Hi4-", "role": "primary", "level": "light", "metal": true },
+        { "t": "T", "role": "tertiary", "level": "mid" },
+        { "t": " 前瞻", "role": "primary", "level": "light", "metal": true }
+      ],
+      "span": { "from": { "row": 2.75, "col": 1 }, "to": { "row": 2.75, "col": 3 } },
+      "height": 90,
+      "color": "primary",
+      "level": "light",
+      "emphasis": { "bold": true, "italic": true },
+      "opacity": 0.9
+    },
+    {
+      "kind": "body",
+      "segments": [
+        { "t": " 硬连接四驱的  ", "role": "primary", "level": "light" },
+        { "t": "混动版本答案", "role": "tertiary", "level": "mid", "bg": "#FFFFFF" }
+      ],
+      "span": { "from": { "row": 3.5, "col": 1 }, "to": { "row": 3.5, "col": 3 } },
+      "height": 50,
+      "color": "primary",
+      "level": "light",
+      "emphasis": { "bold": true, "italic": true },
+      "underline": true,
+      "underlineColor": "#FFFFFF",
+      "underlineOffset": 0.32
+    },
+    {
+      "kind": "image",
+      "src": "asset/asset-01.png",
+      "span": { "from": { "row": 1, "col": 1 }, "to": { "row": 6, "col": 3 } },
+      "fit": "cover",
+      "fullBleed": true,
+      "scrim": true
+    },
+    { "kind": "footer", "content": "" }
+  ],
+  "showGrid": false
+}
