@@ -11,38 +11,18 @@
     },
     {
       "id": "scene-02",
-      "label": "优势·P3 电机三优点",
+      "label": "劣势·单 P2 四缺点",
       "type": "template"
     },
     {
       "id": "scene-03",
-      "label": "优势·动力",
-      "type": "data"
+      "label": "优势·P3 电机三优点",
+      "type": "template"
     },
     {
       "id": "scene-04",
-      "label": "优势·平顺",
-      "type": "comparison"
-    },
-    {
-      "id": "scene-05",
-      "label": "优势·馈电",
-      "type": "magazine"
-    },
-    {
-      "id": "scene-06",
-      "label": "劣势·空间/成本",
-      "type": "comparison"
-    },
-    {
-      "id": "scene-07",
-      "label": "劣势·标定/热管理",
-      "type": "magazine"
-    },
-    {
-      "id": "scene-08",
-      "label": "结尾",
-      "type": "ending"
+      "label": "双电机·灵魂未改与三笔代价",
+      "type": "template"
     }
   ]
 }

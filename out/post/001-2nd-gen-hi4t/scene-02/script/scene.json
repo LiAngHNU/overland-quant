@@ -1,93 +1,114 @@
 {
   "type": "template",
+  "_说明": "第 2 页 · 单 P2 混动系统 4 大缺点。上下分割：上半是动力总成结构示意图（素材位），下半是 4 张缺点卡（card 元素，配方 feature-column），中间用引线（leader 元素）从图引到卡片。",
   "elements": [
-    { "kind": "header", "content": "OVERLAND QUANT | TECH CHAT", "tracking": 0.4 },
-    { "kind": "pagenum" },
+    { "type": "chrome", "slot": "header", "data": "OVERLAND QUANT | TECH CHAT", "tracking": 0.4 },
     {
-      "kind": "title",
-      "segments": [
-        { "t": "多一个 ", "role": "primary", "level": "light", "metal": true },
-        { "t": "P3", "role": "secondary", "level": "mid" },
-        { "t": " 电机", "role": "primary", "level": "light", "metal": true },
-        { "t": "\n 换来哪些", "role": "primary", "level": "light", "metal": true },
-        { "t": " 优点 ", "role": "tertiary", "level": "light" },
-        { "t": "？", "role": "primary", "level": "mid", "metal": true }
-      ],
+      "type": "text",
+      "style": "h1",
       "span": { "from": { "row": 1, "col": 1 }, "to": { "row": 1, "col": 3 } },
-      "height": 165,
-      "color": "primary",
-      "level": "light",
-      "emphasis": { "bold": true, "italic": true }
+      "data": [
+        { "text": "单电机 " },
+        { "text": "P2", "metal": false, "color": { "role": "secondary", "level": "mid" } },
+        { "text": " 混动" },
+        { "text": "\n 4 大" },
+        { "text": "缺点 ", "metal": false, "color": { "role": "tertiary", "level": "light" } }
+      ]
     },
     {
-      "kind": "image",
-      "src": "asset/asset-01.png",
-      "span": { "from": { "row": 2, "col": 0.75 }, "to": { "row": 3, "col": 3.25 } },
-      "fit": "cover"
+      "type": "text",
+      "style": "note",
+      "span": { "from": { "row": 2, "col": 1 }, "to": { "row": 2, "col": 3 } },
+      "data": [
+        { "text": "P2 电机位于 " },
+        { "text": "发动机", "metal": false, "color": { "role": "secondary", "level": "mid" } },
+        { "text": " 与 " },
+        { "text": "变速箱", "metal": false, "color": { "role": "secondary", "level": "mid" } },
+        { "text": " 之间" }
+      ]
     },
     {
-      "kind": "body",
-      "segments": [
-        { "t": " 重点不在功率，", "role": "primary", "level": "light" },
-        { "t": "而在分工", "role": "tertiary", "level": "light" },
-        { "t": "：发电与驱动，从此各干各的。", "role": "primary", "level": "light" }
-      ],
-      "span": { "from": { "row": 4.05, "col": 1 }, "to": { "row": 4.05, "col": 3 } },
-      "height": 46,
-      "color": "primary",
-      "level": "light",
-      "emphasis": { "bold": true, "italic": true },
-      "opacity": 0.85
+      "type": "image",
+      "data": "asset/asset-01.png",
+      "span": { "from": { "row": 2.0, "col": 0.75 }, "to": { "row": 4.0, "col": 3.25 } },
+      "fit": "cover",
+      "feather": { "top": 120, "bottom": 150 },
+      "_说明": "素材位。feather 上下两条色带渐入画布底色 #15181D（和 scene-04 图片下边缘同一招），框高 1191 所以给到 120/150 才看得出过渡；想完整显示整张示意图改 fit:contain。"
     },
     {
-      "kind": "feature",
-      "span": { "from": { "row": 4.25, "col": 1 }, "to": { "row": 5.5, "col": 3 } },
-      "indexSize": 30,
-      "titleSize": 72,
-      "bodySize": 38,
-      "valueSize": 54,
-      "pad": 36,
-      "accent": "secondary",
-      "items": [
+      "type": "leader",
+      "_说明": "主干线从示意图底边（row 3.99 = 该处像素行）垂到水平母线 row 4.2，再由母线分四条先横后竖的直角折线落到 4 张卡片顶边（row 4.5）。端点想挪只改 from/to 的 row/col。",
+      "data": [
+        { "from": { "row": 3.99, "col": 2 }, "to": { "row": 4.2, "col": 2 }, "via": "v", "dot": "start" },
+        { "from": { "row": 4.2, "col": 2 }, "to": { "row": 4.5, "col": 1.35 } },
+        { "from": { "row": 4.2, "col": 2 }, "to": { "row": 4.5, "col": 2.1 } },
+        { "from": { "row": 4.2, "col": 2 }, "to": { "row": 4.5, "col": 2.85 } },
+        { "from": { "row": 4.2, "col": 2 }, "to": { "row": 4.5, "col": 3.6 } }
+      ]
+    },
+    {
+      "type": "card",
+      "preset": "feature-column",
+      "span": { "from": { "row": 4.5, "col": 1 }, "to": { "row": 5.5, "col": 3 } },
+      "slotStyle": {
+        "index": { "size": 26 },
+        "label": { "size": 19 },
+        "title": { "size": 58 },
+        "body": { "size": 33 },
+        "value": { "size": 42 },
+        "valueLabel": { "size": 19 }
+      },
+      "pad": 30,
+      "accent": { "role": "secondary", "level": "mid" },
+      "data": [
         {
           "index": "01",
-          "label": "MORE TORQUE",
-          "title": "动力更强",
-          "titleSegments": [
-            { "t": "动力", "role": "primary", "level": "light", "metal": true },
-            { "t": "更强", "role": "tertiary", "level": "light" }
+          "label": "TORQ LIMITED",
+          "title": [
+            { "text": "动力" },
+            { "text": "受限", "metal": false, "color": { "role": "tertiary", "level": "light" } }
           ],
-          "body": "P3 装在变速器输出轴上，和 P2 各走一条独立回路。加速时发动机、P2、P3 能同时往轮端出力，扭矩直接叠加，不必为了腾出电机去发电而牺牲驱动力。",
-          "value": "三源并联",
-          "valueLabel": "ENGINE + P2 + P3"
+          "body": "P2电机受限于 9HAT 变速箱 750Nm 的扭矩容量，功率/扭矩无法进一步提升。",
+          "value": "扭矩容量受限",
+          "valueLabel": "9HAT LIMIT"
         },
         {
           "index": "02",
-          "label": "NO TORQUE GAP",
-          "title": "换挡更顺",
-          "titleSegments": [
-            { "t": "换挡", "role": "primary", "level": "light", "metal": true },
-            { "t": "更顺", "role": "tertiary", "level": "light" }
+          "label": "SHIFT SHOCK",
+          "title": [
+            { "text": "行驶" },
+            { "text": "顿挫", "metal": false, "color": { "role": "tertiary", "level": "light" } }
           ],
-          "body": "升挡瞬间发动机必须断油卸载，轮端会出现一段扭矩空洞。P3 与发动机解耦，离合分离的那几百毫秒仍由它顶住输出轴，挡位切换几乎感知不到。",
-          "value": "不断力",
-          "valueLabel": "SEAMLESS SHIFT"
+          "body": "动力输出：变速箱换挡时，轮端存在扭矩空窗，形成顿挫感；\n动能回收：车轮反拖经过变速箱，制动脚感极其不线性。",
+          "value": "换挡冲击大",
+          "valueLabel": "TORQUE GAP"
         },
         {
           "index": "03",
-          "label": "KEEP CHARGING",
-          "title": "能耗更低",
-          "titleSegments": [
-            { "t": "能耗", "role": "primary", "level": "light", "metal": true },
-            { "t": "更低", "role": "tertiary", "level": "light" }
+          "label": "ENERGY LOSS",
+          "title": [
+            { "text": "能耗" },
+            { "text": "较高", "metal": false, "color": { "role": "tertiary", "level": "light" } }
           ],
-          "body": "P2 专职发电、P3 专职驱动，职能分开后不再抢同一台电机。行车过程中就能持续补电，电量维持得住，馈电状态下的动力衰减幅度明显收窄。",
-          "value": "行车补电",
-          "valueLabel": "ON-THE-MOVE CHARGE"
+          "body": "液力变矩器未锁止时传动效率约 85%~92%，再叠上行星齿轮组损耗，AT 变速器整机综合传动效率只有 82%~90%。",
+          "value": "传动效率低",
+          "valueLabel": "LOW EFFICIENCY"
+        },
+        {
+          "index": "04",
+          "label": "SINGLE MOTOR",
+          "title": [
+            { "text": "顾此" },
+            { "text": "失彼", "metal": false, "color": { "role": "tertiary", "level": "light" } }
+          ],
+          "body": "要么发电, 要么驱动, 功率分配永远在取舍，全力加速就没法补电，需要发电就得分出发动机动力。",
+          "value": "电机功能单一",
+          "valueLabel": "CHARGE OR DRIVE"
         }
       ]
     },
-    { "kind": "footer", "content": "" }
+    { "type": "chrome", "slot": "footer" }
   ],
-  "showGrid": false
+  "showGrid": false,
+  "showMargin": false
 }

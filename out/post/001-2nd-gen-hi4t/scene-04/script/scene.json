@@ -1,17 +1,128 @@
 {
-  "type": "comparison",
-  "chapter": "优势 · 平顺",
-  "dir": "row",
-  "left": {
-    "label": "单 P2",
-    "desc": "换挡扭矩中断，动力“喘一口气”。",
-    "mark": "x",
-    "tone": "gray"
-  },
-  "right": {
-    "label": "P2 + P3",
-    "desc": "P3 填补扭矩空窗，无缝衔接。",
-    "mark": "check",
-    "tone": "cyan"
-  }
+  "type": "template",
+  "_说明": "第 4 页 · P2+P3 双电机：硬连接的灵魂未改，但有三笔代价。左右分栏——左栏(col 1→1.35)从上到下是标题/副句/说明段/小标题/三张竖排卡，右栏(col 2.30→3)是坦克300越野图 + 保留件清单。两栏的分界线：左栏 to.col=1.35 的右边缘(738.5) 正好等于右栏 from.col=2.30 的左边缘(739.0)，改列宽时要一起改。",
+  "elements": [
+    { "type": "chrome", "slot": "header", "data": "OVERLAND QUANT | TECH CHAT", "tracking": 0.4 },
+
+    {
+      "type": "text",
+      "style": "h1",
+      "size": 150,
+      "verticalAlign": "top",
+      "span": { "from": { "row": 1, "col": 1 }, "to": { "row": 1, "col": 1.35 } },
+      "_说明": "左栏窄(609px)，h1 预设的 165 只放得下 3 个字，收到 150 让每行 4 字。",
+      "data": [
+        { "text": "硬连接的" },
+        { "text": "\n灵魂未改", "metal": false, "color": { "role": "tertiary", "level": "light" } }
+      ]
+    },
+
+    {
+      "type": "text",
+      "style": "note",
+      "size": 46,
+      "verticalAlign": "top",
+      "span": { "from": { "row": 1.9, "col": 1 }, "to": { "row": 1.9, "col": 1.35 } },
+      "_说明": "标题两行到 y≈772，副句从行 1.9（y819）起，留 47px 呼吸。",
+      "data": [
+        { "text": "机械四驱的" },
+        { "text": "“根”", "metal": false, "color": { "role": "secondary", "level": "mid" } },
+        { "text": "还在" },
+        { "text": "而且更强", "metal": false, "color": { "role": "tertiary", "level": "light" } }
+      ]
+    },
+
+    {
+      "type": "text",
+      "style": "body",
+      "size": 34,
+      "verticalAlign": "top",
+      "span": { "from": { "row": 2.45, "col": 1 }, "to": { "row": 2.45, "col": 1.35 } },
+      "_说明": "副句两行到 y≈948，正文从行 2.45（y1042）起；正文 5 行 × 34 × 1.7 ≈ 289，收在 y≈1331。",
+      "data": [
+        { "text": "机械硬连接、分动箱、前后传动轴全部保留，底层逻辑不变。"},
+        { "text": "P3 电机只是" },
+        { "text": "“锦上添花”", "metal": false, "color": { "role": "secondary", "level": "mid" } },
+        { "text": "岩石攀爬、持续脱困这些场景，它仍然是最硬核的存在。" }
+      ]
+    },
+
+    {
+      "type": "text",
+      "style": "label",
+      "verticalAlign": "top",
+      "span": { "from": { "row": 3.35, "col": 1 }, "to": { "row": 3.35, "col": 1.35 } },
+      "_说明": "小标题行 3.35（y1406），单行 30×1.2=36，卡片从行 3.55（y1487）开始。",
+      "data": [
+        { "text": "双电机的 " },
+        { "text": "三笔代价", "color": { "role": "secondary", "level": "mid" } }
+      ]
+    },
+
+    {
+      "type": "card",
+      "preset": "feature-column",
+      "span": { "from": { "row": 3.55, "col": 1 }, "to": { "row": 5.9, "col": 1.35 } },
+      "cols": 1,
+      "pad": 26,
+      "slotStyle": {
+        "index": { "size": 24 },
+        "label": { "size": 17 },
+        "title": { "size": 48 },
+        "body": { "size": 30, "lineHeight": 1.55 },
+        "value": { "size": 38 },
+        "valueLabel": { "size": 17 }
+      },
+      "accent": { "role": "secondary", "level": "mid" },
+      "data": [
+        {
+          "index": "01",
+          "label": "CALIBRATION",
+          "title": [
+            { "text": "标定" },
+            { "text": "翻倍", "metal": false, "color": { "role": "tertiary", "level": "light" } }
+          ],
+          "body": "P2纯电/P3纯电/双电机并联纯电/串联发电/行车充电/换挡扭矩填充/动能回收/...\n动力系统模式复杂，标定难度指数增加。",
+          "value": "标定量上升",
+          "valueLabel": "MORE MODES"
+        },
+        {
+          "index": "02",
+          "label": "COST & MASS",
+          "title": [
+            { "text": "成本" },
+            { "text": "重量", "metal": false, "color": { "role": "tertiary", "level": "light" } }
+          ],
+          "body": "P3 不是白送的：多一套冷却回路、高压线束与逆变器通道，涉水、高温、高负荷......耐久性是否经得住考验？",
+          "value": "故障点增加",
+          "valueLabel": "MORE PARTS"
+        },
+        {
+          "index": "03",
+          "label": "THERMAL",
+          "title": [
+            { "text": "热量" },
+            { "text": "翻倍", "metal": false, "color": { "role": "tertiary", "level": "light" } }
+          ],
+          "body": "单 P2 只有一个热源，P2+P3 有两个。连续攀爬、沙地高负荷等极限越野场景下，冷却跟不上，就可能单电机过热限扭。",
+          "value": "过热限扭",
+          "valueLabel": "THERMAL DERATE"
+        }
+      ]
+    },
+
+    {
+      "type": "image",
+      "data": "asset/asset-01.png",
+      "span": { "from": { "row": 1, "col": 2.3 }, "to": { "row": 4.6, "col": 3 } },
+      "fit": "cover",
+      "position": "center",
+      "feather": { "left": 90, "bottom": 70 },
+      "_说明": "素材位：坦克300 越野照片，放进 scene-04/asset/asset-01.png 后跑 npm run sync:assets。现在是占位图。框 773×1840（约 1:2.4），想换比例只改 to.row。"
+    },
+
+    { "type": "chrome", "slot": "footer" }
+  ],
+  "showGrid": false,
+  "showMargin": false
 }

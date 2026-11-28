@@ -1,7 +1,86 @@
 {
-  "type": "data",
-  "chapter": "优势 · 动力",
-  "big": "1 + 1 > 2",
-  "desc": "突破 9HAT 空间限制，双电机齐发，动力更猛。",
-  "tone": "cyan"
+  "type": "template",
+  "elements": [
+    { "type": "chrome", "slot": "header", "data": "OVERLAND QUANT | TECH CHAT", "tracking": 0.4 },
+    {
+      "type": "text",
+      "style": "h1",
+      "span": { "from": { "row": 1, "col": 1 }, "to": { "row": 1, "col": 3 } },
+      "data": [
+        { "text": "多一个 " },
+        { "text": "P3", "metal": false, "color": { "role": "secondary", "level": "mid" } },
+        { "text": " 电机" },
+        { "text": "\n 换来哪些" },
+        { "text": " 优点 ", "metal": false, "color": { "role": "tertiary", "level": "light" } },
+        { "text": "？", "color": { "role": "primary", "level": "mid" } }
+      ]
+    },
+    {
+      "type": "image",
+      "data": "asset/asset-01.png",
+      "span": { "from": { "row": 2.0, "col": 0.75 }, "to": { "row": 3.0, "col": 3.25 } },
+      "fit": "cover",
+      "fullBleed": false,
+      "feather": { "top": 100, "bottom": 120 },
+      "_说明": "fullBleed:true = 忽略 span，铺满整张画布作底图；span 留着只是记录原来的框。feather 上下色带渐入画布底色 #15181D，框高 786 所以比 scene-02 收一点。"
+    },
+    {
+      "type": "text",
+      "style": "note",
+      "span": { "from": { "row": 2, "col": 1 }, "to": { "row": 2, "col": 3 } },
+      "data": [
+        { "text": "P3 电机位于 " },
+        { "text": "变速箱", "metal": false, "color": { "role": "secondary", "level": "mid" } },
+        { "text": " 与 " },
+        { "text": "分动箱", "metal": false, "color": { "role": "secondary", "level": "mid" } },
+        { "text": " 之间" }
+      ]
+    },
+    {
+      "type": "card",
+      "preset": "feature-column",
+      "span": { "from": { "row": 4.25, "col": 1 }, "to": { "row": 5.5, "col": 3 } },
+      "slotStyle": { "title": { "size": 72 }, "body": { "size": 38 }, "value": { "size": 54 } },
+      "pad": 36,
+      "accent": { "role": "secondary", "level": "mid" },
+      "data": [
+        {
+          "index": "01",
+          "label": "STRONGER",
+          "title": [
+            { "text": "动力" },
+            { "text": "更强", "metal": false, "color": { "role": "tertiary", "level": "light" } }
+          ],
+          "body": "动力在原 Hi4-T 基础上，增加一台电机输出动力，发动机＋双电机扭矩叠加，动力有望媲美 Hi4-Z。",
+          "value": "三源并联",
+          "valueLabel": "ICE + P2 + P3"
+        },
+        {
+          "index": "02",
+          "label": "SMOOTHER",
+          "title": [
+            { "text": "行驶" },
+            { "text": "更顺", "metal": false, "color": { "role": "tertiary", "level": "light" } }
+          ],
+          "body": "P3电机能够填补换档时的扭矩空缺；在低速蠕行、纯电行驶等工况下，响应比经过变速箱的P2更加直接和丝滑。",
+          "value": "媲美纯电",
+          "valueLabel": "DRIVING QUALITY"
+        },
+        {
+          "index": "03",
+          "label": "HIGHER EFFICIENCY",
+          "title": [
+            { "text": "能耗" },
+            { "text": "更低", "metal": false, "color": { "role": "tertiary", "level": "light" } }
+          ],
+          "body": "P2 发电、P3 驱动。两台电机功能解耦。低动力请求或馈电状态下的综合能耗表现，理论上会比单P2更低、更可控。",
+          "value": "各司其职",
+          "valueLabel": "DUAL MOTOR"
+        }
+      ]
+    },
+    { "type": "chrome", "slot": "footer" }
+  ],
+  "showGrid": false,
+  "showMargin": false
 }
