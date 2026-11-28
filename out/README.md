@@ -46,13 +46,14 @@ scene-XX/
   scene-XX.png      # 定稿（无版本号，promote 后生成）
 ```
 
-- 图文：一页 = 一个 scene（scene-01.png … scene-08.png）。
+- 图文：一页 = 一个 scene（目录名 `scene-XX` 的 XX 就是页码；做一页加一页，`project.json` 的 `scenes`
+  和 `common/post_engine/templates/index.ts` 的注册表要一起补）。
 - 视频：一幕 = 一个 scene（scene-01.mp4 …）。
 
 ## script/scene.json
 
-- **图文**：直接是该页的 `Page` 对象（`type` + 版式字段）。
-  本地素材用 `asset/…` 引用，如封面底图 `"bg": "asset/asset-01.jpg"`。
+- **图文**：直接是该页的 `TemplateDoc`（`type: "template"` + `elements[]`）。
+  本地素材用 `asset/…` 引用，如封面底图 `"data": "asset/asset-01.png"`。
   逐字段说明见 `out/post/CONTRACT.md`。
 - **视频**：是渲染清单，声明用哪个 Remotion composition：
   ```json
@@ -67,12 +68,15 @@ scene-XX/
 
 - `common/post_engine/templates/index.ts` 用 `import` 把 out 下的 JSON 拉进模块图（webpack 顺 import 取文件，
   不受 tsconfig 影响），改 JSON 照样触发热更。
+- 一页 = `elements[]`，元素只有七种：`text` / `image` / `shape` / `chart` / `card` / `leader` / `chrome`，
+  一律写成 `{ "type": …, "span": …, "data": … }`。文本不分标题/正文/卡片种类，差别全在样式预设
+  （`theme.json → presets`）+ 逐段覆盖；卡片是 `common/post_engine/cards` 里的预设配方，按调用处 span 自适应。
 - JSON 里素材仍写 `asset/…`；Studio / `render-template.ts` 走 `withSceneAssets()` 改写成 public 路径，
   `render-post.ts` 走 `materializeAssets()` 真正落地——两条路最终指向同一个文件。
 - 新增一页：写好 `scene-XX/script/scene.json`（`type: "template"`），在 `common/post_engine/templates/index.ts`
   的 `hi4tScenes` 里注册一行，Studio 就会出现 `post-<期号>-<slug>-scene-XX` 组合。
-- 版式能力（网格、分段着色、feature 多列卡等）在 `common/post_engine/types.ts` + `layouts.tsx`，属于引擎，不随期号变。
-- 版式的默认值（画布/安全区/配色/字号）在 `out/post/theme.json`，读取入口是 `common/post_engine/theme.ts`。
+- 版式能力（网格、富文本、卡片配方、引线）在 `common/post_engine/`，属于引擎，不随期号变。
+- 版式的默认值（画布/安全区/配色/预设/卡片皮）在 `out/post/theme.json`，读取入口是 `common/post_engine/theme.ts`。
 
 ## 版本与定稿规则
 
@@ -83,7 +87,14 @@ scene-XX/
 ## 命令
 
 ```bash
-# 图文（默认项目 = out/post/001-2nd-gen-hi4t，用 --project 换一期）
+# 素材同步（scene 的 asset/ → common/assets/scenes/<slug>/<sceneId>/，镜像语义）
+npm run sync:assets                                   # 默认期 out/post/001-2nd-gen-hi4t
+npm run sync:assets -- --scene scene-02               # 只同步某一页
+npm run sync:assets -- --all                          # 扫 out/post 与 out/video 全部期
+npm run sync:assets -- --project out/post/002-xxx     # 指定期
+
+# 图文（默认项目 = out/post/001-2nd-gen-hi4t，用 --project 换一期；渲之前自动同步目标 scene）
+npm run studio                                        # 启动前先跑一次 sync-assets --all
 npx ts-node common/scripts/render-post.ts --all                       # 渲全部 scene
 npx ts-node common/scripts/render-post.ts --scene 1                   # 只渲 scene-01
 npx ts-node common/scripts/render-post.ts --scene 1 --promote         # 渲完并定稿
@@ -101,10 +112,16 @@ npx ts-node common/scripts/render.ts --list
 
 ## 素材如何被 Remotion 读取
 
-scene 本地 `asset/` 是**唯一真源**。渲染时 `common/scripts/lib/scene.ts` 的
-`materializeAssets()` 会把 `scene.json` 里以 `asset/…` 引用的文件复制到
-`common/assets/scenes/<slug>/<sceneId>/` 缓存，再交给 `staticFile()`。
-`common/assets/` 是 Remotion 的 publicDir（构建缓存 + 公共素材），不必手工维护 scene 素材。
+scene 本地 `asset/` 是**唯一真源**，`common/assets/scenes/<slug>/<sceneId>/` 是**派生缓存**（不用手工维护，
+也别手改），由 `common/scripts/lib/scene.ts` 的 `syncSceneAssets()` 按镜像语义对齐：
+
+- 源里有、缓存没有或大小/mtime 不一致 → 复制（复制后把 mtime 回写，下次比对才准）；
+- 缓存里有、源里已删掉 → 一起删掉，同名文件不会串台；
+- `--all` 还会报告「缓存里挂着的孤儿 scene」（scene 目录已删但缓存还在）。
+
+Studio 走 `withSceneAssets()`（只改写路径，不复制），`render-post.ts` 走 `materializeAssets()`（同一套比对逻辑），
+两条路最终指向同一个文件，所以预览和出图取到的是同一张图。
+`common/assets/` 是 Remotion 的 publicDir（构建缓存 + 公共素材）。
 
 ## 后续方向（占位）
 

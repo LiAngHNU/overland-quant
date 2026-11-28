@@ -1,106 +1,105 @@
 {
-  "_说明": "图文全局配置（唯一真源）。改这里 = 所有图文页同时生效；只想改某一页，就在该页 scene.json 里写同名字段覆盖它。字号单位都是 px（画布是 1620×3366 的绝对像素）。",
+  "_说明": "图文全局配置（唯一真源）。改这里 = 所有图文页同时生效；只想改某一页，就在该页 scene.json 的元素上写同名字段覆盖。字号一律 px（画布 1620×3366 绝对像素）。",
 
-  "template": {
-    "_说明": "通用模板引擎（type:\"template\"）的默认画布与配色。scene.json 不写 canvas/colors 时就用这里的值。",
-    "canvas": {
-      "width": 1620,
-      "height": 3366,
-      "bg": "#15181D",
-      "safe": { "top": 0.1, "bottom": 0.15, "left": 0.08, "right": 0.08 },
-      "grid": { "rows": 6, "cols": 3, "gutter": 24 },
-      "_safe说明": "四边内缩比例(0-1)。抖音竖屏：top 让开状态栏+头像，bottom 让开互动按钮和文案，所以 bottom 给得最大。",
-      "_grid说明": "安全区内 rows×cols 网格；坐标 1 基、含起含止，行/列可以写 1.5 这种小数做微调。"
-    },
-    "colors": {
-      "_说明": "三个语义色各三级。primary=正文金属灰(light 最亮，深底/底图上最易读)；secondary=强调竞速红；tertiary=氛围紫。scene.json 里用 role+level 引用，不直接写色值。",
-      "primary": { "deep": "#2E333A", "mid": "#7C838D", "light": "#D6DBE2" },
-      "secondary": { "deep": "#8E0010", "mid": "#E60012", "light": "#FF5A63" },
-      "tertiary": { "deep": "#4A2A66", "mid": "#8B5FBF", "light": "#C79BEA" }
-    },
-    "metalGradient": {
-      "_说明": "metal:true 的文字用的金属光泽渐变，从上到下由亮到暗。改 stop 顺序就能调「抛光银」或「暗钛」。",
-      "stops": ["#F4F7FA 0%", "#D2D8DF 40%", "#969DA6 68%", "#5E646D 100%"]
-    },
-    "overlay": {
-      "_说明": "压暗托版的颜色。scrim=底图遮罩；annotationBand=标注条上方自上渐入的压暗带；featurePanel=卡片托板；hairline/rule=卡片内两种分隔线。",
-      "scrim": "linear-gradient(180deg, rgba(8,10,13,0.78) 0%, rgba(8,10,13,0.42) 38%, rgba(8,10,13,0.16) 62%, rgba(8,10,13,0.55) 100%)",
-      "annotationBand": "linear-gradient(180deg, rgba(8,10,13,0) 0%, rgba(8,10,13,0.4) 30%, rgba(8,10,13,0.82) 100%)",
-      "featurePanel": "linear-gradient(180deg, rgba(10,12,16,0.78) 0%, rgba(10,12,16,0.52) 100%)",
-      "hairline": "rgba(255,255,255,0.16)",
-      "rule": "rgba(255,255,255,0.22)"
-    }
+  "canvas": {
+    "_说明": "通用模板（type:\"template\"）的默认画布。scene.json 里写 canvas 就按字段深合并覆盖。",
+    "width": 1620,
+    "height": 3366,
+    "bg": "#15181D",
+    "font": "'Noto Sans SC', system-ui, -apple-system, sans-serif",
+    "safe": { "top": 0.135, "bottom": 0.15, "left": 0.08, "right": 0.08 },
+    "grid": { "rows": 6, "cols": 3, "gutter": 24 },
+    "_safe说明": "四边内缩比例(0-1)。top 从 0.1 抬到 0.135：9:15 可视框的顶边(333)几乎压在原来的网格第 1 行(336.6)上，页眉会盖住首行内容，所以整张网格从页眉下方开始。bottom 让开互动按钮和文案，给得最大。",
+    "_grid说明": "安全区内 rows×cols 网格；坐标 1 基、含起含止，行/列可以写 1.5 这种小数做微调。"
+  },
+
+  "colors": {
+    "_说明": "三个语义色各三级。元素里颜色写成 {\"role\":\"secondary\",\"level\":\"mid\"} 而不是色值，全局换肤只改这里。",
+    "primary": { "deep": "#2E333A", "mid": "#7C838D", "light": "#D6DBE2" },
+    "secondary": { "deep": "#8E0010", "mid": "#E60012", "light": "#FF5A63" },
+    "tertiary": { "deep": "#4A2A66", "mid": "#8B5FBF", "light": "#C79BEA" }
+  },
+
+  "metalGradient": {
+    "_说明": "预设里 metal:true 的文字用的金属光泽渐变，从上到下由亮到暗。改 stop 顺序就能调「抛光银」或「暗钛」。",
+    "angle": 180,
+    "stops": ["#F4F7FA 0%", "#D2D8DF 40%", "#969DA6 68%", "#5E646D 100%"]
+  },
+
+  "overlay": {
+    "_说明": "压暗托版的颜色。scrim = 底图遮罩（image.scrim:true 用它）。",
+    "scrim": "linear-gradient(180deg, rgba(8,10,13,0.78) 0%, rgba(8,10,13,0.42) 38%, rgba(8,10,13,0.16) 62%, rgba(8,10,13,0.55) 100%)"
   },
 
   "chrome": {
-    "_说明": "页眉/页码/页脚。它们画在安全区之外的页边空白带里，避免和网格首行抢位置。",
-    "headerSize": 32,
-    "headerTracking": 0.35,
-    "pageNumSize": 32,
-    "footerSize": 30,
-    "bandFactor": 0.5,
-    "bandNudgeTop": 20,
-    "bandNudgeBottom": 18,
-    "headerLevel": "light",
-    "footerLevel": "mid",
-    "_bandFactor说明": "页眉纵向位置 = 上边距 × bandFactor（再往上挪 bandNudgeTop）。调大=页眉更靠下。"
-  },
-
-  "text": {
-    "_说明": "title/subtitle/body 三种文本块的行距，以及不写 span 时的流式高度倍数（块高 = height × 倍数）。",
-    "headingLineHeight": 1.08,
-    "bodyLineHeight": 1.5,
-    "flowBodyRows": 3,
-    "flowHeadingRows": 2.3
-  },
-
-  "feature": {
-    "_说明": "多列文本框卡片（feature 元素）的默认值；scene.json 里同名键可逐页覆盖。",
-    "indexSize": 30,
-    "titleSize": 60,
-    "bodySize": 33,
-    "valueSize": 54,
-    "microRatio": 0.72,
-    "pad": 30,
-    "titleLineHeight": 1.08,
-    "bodyLineHeight": 1.62,
-    "bodyLevel": "light",
-    "accent": "secondary",
-    "_microRatio说明": "英文小标签字号 = indexSize × microRatio。卡片顶线粗细固定 5px，底部细线 1px。"
-  },
-
-  "annotation": {
-    "_说明": "底部英文标注条（annotation 元素）的默认值。",
-    "size": 30,
-    "valueRatio": 1.7,
-    "indexRatio": 0.9,
-    "captionExtend": 120,
-    "_captionExtend说明": "标注条上方额外压暗的像素高度，保证小字在亮底图上也读得清。"
-  },
-
-  "magazine": {
-    "_说明": "上一代固定版式（type 为 cover-topgear / magazine / comparison / data / ending）用的 token，画幅 1080×1920。out/post/001 期的 scene-03~08 还在走这套。",
-    "width": 1080,
-    "height": 1920,
-    "font": "'Noto Sans SC', system-ui, -apple-system, sans-serif",
-    "grid": { "marginX": 80, "marginY": 120, "columns": 12, "gutter": 24 },
-    "colors": {
-      "bg": "#FFFFFF",
-      "ink": "#0A111E",
-      "red": "#FF4D4F",
-      "cyan": "#00D4FF",
-      "gray": "#888888",
-      "line": "rgba(10,17,30,0.14)",
-      "stripe": "rgba(10,17,30,0.05)"
-    },
-    "typeScale": {
-      "focus": 168,
-      "data": 148,
-      "title": 104,
-      "subtitle": 68,
-      "body": 46,
-      "label": 34,
-      "micro": 26
+    "_说明": "页眉/页码/页脚画在「居中可视框」的角上：框 = 画布内等比居中能放下的最大 ratioW:ratioH 矩形（1620×3366 → 1620×2700，上下各空 333）。insetX/insetY 是文字到框边的像素距离：insetX 130 正好对齐安全区左右边（0.08×1620=129.6），insetY 40 让页眉页码落在框内而不是压着框边。slot 里只声明贴哪个角、用哪个文本预设，内容在 scene.json 写。",
+    "frame": { "ratioW": 9, "ratioH": 15, "insetX": 130, "insetY": 40 },
+    "slots": {
+      "header": { "corner": "top-left", "preset": "header" },
+      "pagenum": { "corner": "top-right", "preset": "pagenum" },
+      "footer": { "corner": "bottom-right", "preset": "footer" },
+      "tagline": { "corner": "bottom-left", "preset": "footer" }
     }
+  },
+
+  "presets": {
+    "_说明": "文本预设表：所有文字都是 type:\"text\"，靠 style 引用这里的键。每个键可写 TextStyleProps 的全部字段，也可以 extends 另一个预设只改差异。scene.json 里元素级同名字段 > 预设值 > 引擎兜底。",
+    "h1": { "size": 165, "color": { "role": "primary", "level": "light" }, "metal": true, "bold": true, "italic": true, "lineHeight": 1.06, "tracking": -0.01 },
+    "h1-xl": { "extends": "h1", "size": 220 },
+    "h2": { "size": 90, "color": { "role": "primary", "level": "light" }, "metal": true, "bold": true, "italic": true, "lineHeight": 1.12 },
+    "h3": { "size": 64, "color": { "role": "primary", "level": "light" }, "bold": true, "italic": true, "lineHeight": 1.15 },
+    "lead": { "size": 50, "color": { "role": "primary", "level": "light" }, "bold": true, "italic": true, "metal": true, "lineHeight": 1.3, "verticalAlign": "top" },
+    "note": { "size": 44, "color": { "role": "primary", "level": "light" }, "metal": true, "bold": true, "italic": true, "lineHeight": 1.4, "opacity": 0.85, "verticalAlign": "top" },
+    "body": { "size": 46, "color": { "role": "primary", "level": "light" }, "lineHeight": 1.55, "verticalAlign": "top" },
+    "label": { "size": 30, "color": { "role": "primary", "level": "mid" }, "bold": true, "tracking": 0.2, "lineHeight": 1.2 },
+    "micro": { "size": 26, "color": { "role": "primary", "level": "mid" }, "bold": true, "tracking": 0.22, "lineHeight": 1.2 },
+    "header": { "size": 42, "color": { "role": "primary", "level": "light" }, "bold": true, "tracking": 0.35, "lineHeight": 1.1 },
+    "pagenum": { "size": 46, "color": { "role": "primary", "level": "light" }, "bold": true, "lineHeight": 1.1 },
+    "footer": { "size": 38, "color": { "role": "primary", "level": "mid" }, "lineHeight": 1.2 },
+    "card-index": { "size": 30, "color": { "role": "secondary", "level": "mid" }, "bold": true, "tracking": 0.14, "lineHeight": 1.1 },
+    "card-label": { "size": 22, "color": { "role": "primary", "level": "mid" }, "bold": true, "tracking": 0.2, "lineHeight": 1.1 },
+    "card-title": { "size": 60, "color": { "role": "primary", "level": "light" }, "metal": true, "bold": true, "italic": true, "lineHeight": 1.08 },
+    "card-body": { "size": 33, "color": { "role": "primary", "level": "light" }, "lineHeight": 1.62, "align": "justify" },
+    "card-value": { "size": 54, "color": { "role": "primary", "level": "light" }, "bold": true, "italic": true, "lineHeight": 1 },
+    "card-value-label": { "extends": "card-label", "tracking": 0.22 }
+  },
+
+  "cards": {
+    "_说明": "卡片配方的可调参数（配方结构在 common/post_engine/cards/<名字>.ts，这里只改皮）。scene.json 里同名键可逐页覆盖，卡内字号仍走 presets。",
+    "feature-column": {
+      "pad": 32,
+      "accentBar": 5,
+      "accent": { "role": "secondary", "level": "mid" },
+      "panel": { "gradient": { "angle": 180, "stops": ["rgba(10,12,16,0.78) 0%", "rgba(10,12,16,0.52) 100%"] } },
+      "hairline": "rgba(255,255,255,0.16)",
+      "rule": "rgba(255,255,255,0.22)",
+      "slots": {
+        "index": "card-index",
+        "label": "card-label",
+        "title": "card-title",
+        "body": "card-body",
+        "value": "card-value",
+        "valueLabel": "card-value-label"
+      },
+      "_说明": "顶条 accentBar 粗线 → index(左) + label(右) → title → 细线 rule → body → 撑满剩余高度 → 细线 hairline + value + valueLabel。列间距默认取 canvas.grid.gutter。"
+    }
+  },
+
+  "leader": {
+    "_说明": "引线（leader 元素）默认值。线宽/颜色/走法/端点都能在 scene.json 里逐条覆盖。",
+    "width": 5,
+    "color": { "role": "secondary", "level": "mid" },
+    "via": "h",
+    "dot": "end",
+    "dotRadius": 11,
+    "dashed": false,
+    "_via说明": "h=先横后竖（多条线共用一条水平母线，适合从插图分叉到下方几张卡片）；v=先竖后横。起点终点都用网格坐标，和 span 一样可以写小数。"
+  },
+
+  "debug": {
+    "_说明": "scene.json 里 showGrid / showMargin 两个开关的参考线颜色。showGrid=安全区+网格；showMargin=9:15 可视框。",
+    "gridLine": "rgba(255,255,255,0.16)",
+    "safeArea": "rgba(0,163,196,0.55)",
+    "frame": "rgba(255,159,67,0.7)"
   }
 }
