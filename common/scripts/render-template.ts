@@ -10,16 +10,17 @@
  *
  * 产物：out/_preview/<sceneId>.png（临时核对用，可随时删；正式出图请用 render-post.ts）
  *
- * ⚠️ 这里不做 materializeAssets：scene.json 的 "asset/…" 由注册表改写成静态目录路径，
- *    所以素材必须已经落地在 common/assets/scenes/<slug>/<sceneId>/ 下（render-post.ts 负责拷贝）。
+ * 素材：出图前自动跑一次 sync（scene-XX/asset/ → common/assets/scenes/<slug>/<sceneId>/），
+ *       所以 JSON 里直接写 "asset/xxx.png" 就能热更看到，不用手拷。
  */
 
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
 import fs from "fs";
 import path from "path";
-import { hi4tScenes, type TemplateScene } from "../post_engine/templates";
-import { PUBLIC_DIR, SRC_ENTRY } from "./lib/paths";
+import { episodeProjectDir, hi4tScenes, type TemplateScene } from "../post_engine/templates";
+import { PUBLIC_DIR, ROOT, SRC_ENTRY } from "./lib/paths";
+import { syncProjectAssets } from "./lib/scene";
 
 const OUT = path.resolve(__dirname, "../../out/_preview");
 
@@ -42,6 +43,12 @@ async function main(): Promise<void> {
   const targets: TemplateScene[] = picked;
 
   fs.mkdirSync(OUT, { recursive: true });
+  const projectDir = path.resolve(ROOT, episodeProjectDir);
+  const { reports, orphans } = syncProjectAssets(projectDir, PUBLIC_DIR, targets.map((t) => t.id));
+  const added = reports.reduce((n, r) => n + r.copied.length, 0);
+  const pruned = reports.reduce((n, r) => n + r.removed.length, 0);
+  if (added || pruned) console.log(`🪄 素材同步：落地 ${added} 个，清理旧文件 ${pruned} 个`);
+  if (orphans.length) console.log(`   ⚠️ 缓存里有已不存在的 scene 目录：${orphans.join(", ")}`);
   console.log(`🧩 模板核对图：${targets.map((t) => t.id).join(", ")}${showGrid ? " + 网格" : ""}`);
   // publicDir 必须与 remotion.config.ts 的 Config.setPublicDir 一致
   const serveUrl = await bundle({ entryPoint: SRC_ENTRY, publicDir: PUBLIC_DIR });
