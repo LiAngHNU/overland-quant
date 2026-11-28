@@ -1,99 +1,96 @@
 /**
- * 图文（post）全局配置读取层 —— 真源只有一份：`out/post/theme.json`。
+ * 图文全局配置读取层 —— 真源只有一份：`out/post/theme.json`。
  *
  * 想改什么就改那份 JSON，这里只负责「读出来 + 给类型 + 做默认值合并」：
- *   template.canvas / template.colors → 模板引擎的默认画布、安全区、网格、配色
- *   template.metalGradient           → metal:true 的金属渐变
- *   template.overlay                 → 底图遮罩、卡片托板、分隔线
- *   chrome / text / feature / annotation → 各元素的默认字号与位置（scene.json 可逐页覆盖）
- *   magazine                          → 上一代 1080×1920 固定版式（postTheme.ts 用）
+ *   canvas / colors        → 默认画布（尺寸、底色、字体、安全区、6×3 网格）与三级语义色
+ *   metalGradient          → 预设里 metal:true 的金属渐变
+ *   overlay                → 底图压暗遮罩
+ *   chrome                 → 9:15 可视框 + 页眉/页码/页脚贴哪个角、用哪个文本预设
+ *   presets                → 文本预设表（h1/lead/label/card-title…），所有文字靠 style 引用
+ *   cards                  → 卡片配方的可调参数（结构在 post_engine/cards）
+ *   leader / debug         → 引线默认样式、参考线颜色
  *
  * ⚠️ TS 只能校验这里声明的接口，改 JSON 字段名时记得同步下面的 interface。
- *    画幅尺寸（TemplatePage 组合的 width/height）也从 template.canvas 取，改尺寸只改一处。
+ *    画幅尺寸（TemplatePage 组合的 width/height）也从 canvas 取，改尺寸只改这一处。
  */
 
 import themeJson from "../../out/post/theme.json";
-import type { CanvasSpec, ColorLevel, ColorRole, ColorTokens } from "./types";
+import type {
+  CanvasSpec,
+  ChromeFrameSpec,
+  ColorTokens,
+  ColorValue,
+  TextStyleProps,
+} from "./types";
+
+export type ChromeCorner = "top-left" | "top-right" | "bottom-left" | "bottom-right";
+
+/** 一个 chrome 槽位：贴哪个角 + 默认文本预设（scene.json 里可再覆盖样式） */
+export interface ChromeSlotSpec {
+  corner: ChromeCorner;
+  preset?: string;
+  /** 单独微调这一槽位的内缩，省略取 chrome.frame.insetX/insetY */
+  insetX?: number;
+  insetY?: number;
+}
 
 export interface ChromeTheme {
-  headerSize: number;
-  headerTracking: number;
-  pageNumSize: number;
-  footerSize: number;
-  bandFactor: number;
-  bandNudgeTop: number;
-  bandNudgeBottom: number;
-  headerLevel: ColorLevel;
-  footerLevel: ColorLevel;
+  frame: ChromeFrameSpec;
+  slots: Record<string, ChromeSlotSpec>;
 }
 
-export interface TextTheme {
-  headingLineHeight: number;
-  bodyLineHeight: number;
-  flowBodyRows: number;
-  flowHeadingRows: number;
-}
+/** 文本预设 = 完整样式字段 + 可选继承 */
+export type TextPreset = TextStyleProps & { extends?: string };
 
-export interface FeatureTheme {
-  indexSize: number;
-  titleSize: number;
-  bodySize: number;
-  valueSize: number;
-  microRatio: number;
+/** 卡片配方的皮（结构由 common/post_engine/cards/<名字>.ts 决定） */
+export interface CardThemeSpec {
   pad: number;
-  titleLineHeight: number;
-  bodyLineHeight: number;
-  bodyLevel: ColorLevel;
-  accent: ColorRole;
-}
-
-export interface AnnotationTheme {
-  size: number;
-  valueRatio: number;
-  indexRatio: number;
-  captionExtend: number;
-}
-
-export interface OverlayTheme {
-  scrim: string;
-  annotationBand: string;
-  featurePanel: string;
+  accentBar: number;
+  accent: ColorValue;
+  panel?: { color?: ColorValue; gradient?: { angle?: number; stops: string[] } };
   hairline: string;
   rule: string;
+  /** 槽位名 → 文本预设名 */
+  slots: Record<string, string>;
+  gap?: number;
+  [extra: string]: unknown;
+}
+
+export interface LeaderTheme {
+  width: number;
+  color: ColorValue;
+  /** 直角折线默认走法 */
+  via: "h" | "v";
+  dot: "none" | "start" | "end" | "both";
+  dotRadius: number;
+  dashed: boolean;
 }
 
 export interface PostTheme {
-  template: {
-    canvas: CanvasSpec;
-    colors: ColorTokens;
-    metalGradient: { stops: string[] };
-    overlay: OverlayTheme;
-  };
+  canvas: CanvasSpec;
+  colors: ColorTokens;
+  metalGradient: { angle?: number; stops: string[] };
+  overlay: { scrim: string };
   chrome: ChromeTheme;
-  text: TextTheme;
-  feature: FeatureTheme;
-  annotation: AnnotationTheme;
-  magazine: {
-    width: number;
-    height: number;
-    font: string;
-    grid: { marginX: number; marginY: number; columns: number; gutter: number };
-    colors: Record<"bg" | "ink" | "red" | "cyan" | "gray" | "line" | "stripe", string>;
-    typeScale: Record<"focus" | "data" | "title" | "subtitle" | "body" | "label" | "micro", number>;
-  };
+  presets: Record<string, TextPreset>;
+  cards: Record<string, CardThemeSpec>;
+  leader: LeaderTheme;
+  debug: { gridLine: string; safeArea: string; frame: string };
 }
 
 /** 原样导出，方便在 Studio/脚本里直接看整份配置 */
 export const postTheme = themeJson as unknown as PostTheme;
 
-export const templateCanvas: CanvasSpec = postTheme.template.canvas;
-export const templateColors: ColorTokens = postTheme.template.colors;
-export const metalStops: string[] = postTheme.template.metalGradient.stops;
-export const overlay: OverlayTheme = postTheme.template.overlay;
-export const chrome: ChromeTheme = postTheme.chrome;
-export const textTheme: TextTheme = postTheme.text;
-export const featureTheme: FeatureTheme = postTheme.feature;
-export const annotationTheme: AnnotationTheme = postTheme.annotation;
+/** 模板引擎的默认画布（compose id 的宽高也从这里取） */
+export const templateCanvas: CanvasSpec = postTheme.canvas;
+export const templateColors: ColorTokens = postTheme.colors;
+export const metalGradient = postTheme.metalGradient;
+export const overlay = postTheme.overlay;
+export const chromeTheme: ChromeTheme = postTheme.chrome;
+export const textPresets: Record<string, TextPreset> = postTheme.presets;
+export const cardThemes: Record<string, CardThemeSpec> = postTheme.cards;
+export const leaderTheme: LeaderTheme = postTheme.leader;
+export const debugTheme = postTheme.debug;
 
 /** 合并画布：scene.json 只写想改的字段（含 safe/grid 内部），其余走 theme.json 默认 */
 export function mergeCanvas(base: CanvasSpec, patch?: Partial<CanvasSpec>): CanvasSpec {

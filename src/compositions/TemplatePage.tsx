@@ -4,7 +4,7 @@
  * 单一真源是 out/post/<期号>/scene-XX/script/scene.json（经 common/post_engine/templates 注册表引入）。
  * 编辑那份 JSON → Studio 即时热更；render-post.ts 读的也是同一份文件。
  *
- * ⚠️ 字体门：同 PostPage，中文加载完成前 delayRender。
+ * ⚠️ 字体门：中文加载完成前 delayRender，否则首帧会渲出fallback 字形。
  */
 
 import React, { useEffect, useMemo, useState } from "react";

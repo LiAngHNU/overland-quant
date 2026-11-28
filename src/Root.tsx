@@ -20,11 +20,9 @@ import {
   DimensionLinePreview,
   AngleArcPreview,
 } from "./compositions/EffectPreviews";
-import { PostPage } from "./compositions/PostPage";
 import { TemplatePage } from "./compositions/TemplatePage";
 import { hi4tScenes, templateCompositionId } from "../common/post_engine/templates";
 import { templateCanvas } from "../common/post_engine/theme";
-import { POST_H, POST_W } from "../common/post_engine/postTheme";
 import { VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from "../common/lib/theme";
 
 export const RemotionRoot: React.FC = () => {
@@ -40,35 +38,11 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="DimensionLine" component={DimensionLinePreview} width={VIDEO_WIDTH} height={VIDEO_HEIGHT} fps={VIDEO_FPS} durationInFrames={90} />
       <Composition id="AngleArc" component={AngleArcPreview} width={VIDEO_WIDTH} height={VIDEO_HEIGHT} fps={VIDEO_FPS} durationInFrames={90} />
 
-      {/* ═══ 2. 图文 · 老版式（1080×1920）═══
-          服务 scene.json 里 type 为 cover/cover-topgear/magazine/comparison/data/ending 的页。
-          版式实现在 common/post_engine/layouts.tsx，配色在 out/post/theme.json 的 magazine 段。 */}
-      <Composition
-        id="PostPage"
-        component={PostPage}
-        width={POST_W}
-        height={POST_H}
-        fps={30}
-        durationInFrames={1}
-        defaultProps={{
-          pageNo: 1,
-          total: 8,
-          page: {
-            type: "cover-topgear" as const,
-            header: "TECH FORECAST / VOL.02",
-            big: "背刺",
-            qmark: "？",
-            mid: "二代 Hi4-T",
-            subtitle: "硬连接四驱的混动答案",
-            bg: "scenes/hi4-t-2nd-gen/scene-01/asset-01.jpg",
-          },
-        }}
-      />
-
-      {/* ═══ 3. 图文 · 通用模板（1620×3366，6×3 瑞士网格）═══
+      {/* ═══ 2. 图文 · 通用模板（1620×3366，6×3 瑞士网格）═══
           TemplatePage = 不带数据的空壳，Props 面板里可临时试排版；
           post-<期>-scene-XX = 每期每一页的真源预览，数据来自 out/post/<期>/scene-XX/script/scene.json。
-          新增一页会在 Studio 自动多出一个组合，无需改这个文件（注册在 templates/index.ts 的 hi4tScenes）。 */}
+          新增一页会在 Studio 自动多出一个组合，无需改这个文件（注册在 templates/index.ts 的 hi4tScenes）。
+          上一代 1080×1920 固定版式（PostPage）已随契约重构删除，旧页归档在 out/_archive/。 */}
       <Composition
         id="TemplatePage"
         component={TemplatePage}

@@ -1,81 +1,48 @@
 /**
- * 图文（静态 PNG）数据契约。
- * 真源 = out/post/<期>/scene-XX/script/scene.json；PostRenderer 按 page.type 路由到对应版式（layouts.tsx）。
- * 具体字段含义与可填值见 out/post/CONTRACT.md。
+ * 图文（静态 PNG）数据契约 —— 真源 = out/post/<期>/scene-XX/script/scene.json。
+ *
+ * 模型只有一层：一页 = 若干「元素」，每个元素写成
+ *
+ *   { "type": "text" | "image" | "shape" | "chart" | "card" | "leader" | "chrome",
+ *     "span": { "from": { "row": 1, "col": 1 }, "to": { "row": 1, "col": 3 } },
+ *     "data": ... }
+ *
+ * 文本不再分 title / subtitle / body / feature 这些「种类」—— 全是 type:"text"，
+ * 差别只在样式。样式可以整段写预设名（"style": "h1"），也可以逐字段覆盖
+ * （字号、粗体、斜体、下划线、字色、字色渐变、背景色、背景渐变、透明度、透明度渐变…）。
+ * 预设表在 out/post/theme.json → presets；卡片配方在同文件 → cards，实现在 common/post_engine/cards。
+ *
+ * 约定：凡省略的字段都走 theme.json 默认；想只改这一页 → 在元素上写同名字段即可。
+ * 字段语义与示例见 out/post/CONTRACT.md。
  */
 
-export type Tone = "ink" | "red" | "cyan" | "gray";
+// ══════════════════════════ 0. 通用值 ══════════════════════════
 
-/** 一段富文本；c=颜色 tone，b=加粗 */
-export interface Run {
-  t: string;
-  c?: Tone;
-  b?: boolean;
+/** 绝对像素矩形（px，相对画布左上角）。JSON 里一般写 span，只有手抠位置时才直接写 rect */
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
 }
 
-export interface CoverPage {
-  type: "cover";
-  kicker: string;
-  title: string;
-  focus: string;
-  subtitle: string;
+/** 网格坐标：1 基；小数 = 沿轴线性外插，用于贴着别的元素对位 */
+export interface GridPos {
+  row: number;
+  col: number;
+}
+/** 网格跨度：含起含止，可以只占一格（from==to）也可以跨多格 */
+export interface GridSpan {
+  from: GridPos;
+  to: GridPos;
 }
 
-/** TopGear 工业风封面（带底图 + 抖音安全区） */
-export interface TopGearCoverPage {
-  type: "cover-topgear";
-  header: string; // 极小英文页眉
-  big: string; // 视觉中心大字（背刺），金属渐变银
-  qmark: string; // 同向倾斜竞速红问号
-  mid: string; // 身份锚点主体 / 两行模式的第一行
-  midLead?: string; // 两行模式第二行的灰色前缀（二代 Hi4-）
-  midTail?: string; // 身份锚点竞速红部分（T）
-  midAfter?: string; // 身份锚点红后灰字（前瞻）
-  midStack?: boolean; // true：mid 独占一行，midLead+midTail+midAfter 作第二行
-  subtitle: string; // 核心论点（单行）
-  subtitleTail?: string; // 预留：副标题第二行（当前封面不用）
-  bg: string; // 底图（staticFile 相对路径）
+/** 定位：span（网格，推荐）与 rect（像素，逃生舱）二选一；z 决定同一层内的叠放次序 */
+export interface Placement {
+  span?: GridSpan;
+  rect?: Rect;
+  z?: number;
 }
-
-export interface MagazinePage {
-  type: "magazine";
-  chapter: string;
-  /** 段落数组；每段是若干 Run 行内拼接 */
-  body: Run[][];
-  note?: string;
-}
-
-export interface CompareSide {
-  label: string;
-  desc: string;
-  mark: "x" | "check" | "!";
-  tone: Tone;
-}
-
-export interface ComparisonPage {
-  type: "comparison";
-  chapter: string;
-  dir: "row" | "col";
-  left: CompareSide;
-  right: CompareSide;
-}
-
-export interface DataFocusPage {
-  type: "data";
-  chapter: string;
-  big: string;
-  desc: string;
-  tone: Tone;
-}
-
-export interface EndingPage {
-  type: "ending";
-  question: string;
-  cta: string;
-  handle: string;
-}
-
-// ── 通用图文模板（画布 + 安全区 + 6x3 网格 + 元素列表）──
 
 /** 每个语义色由深到浅三级 */
 export interface ColorScale {
@@ -83,19 +50,279 @@ export interface ColorScale {
   mid: string;
   light: string;
 }
-
 export type ColorRole = "primary" | "secondary" | "tertiary";
-export type ColorLevel = keyof ColorScale; // "deep" | "mid" | "light"
-
-/** 网格坐标：1 基，含起含止 */
-export interface GridPos {
-  row: number;
-  col: number;
+export type ColorLevel = keyof ColorScale;
+export interface ColorTokens {
+  primary: ColorScale; // 正文：金属灰（light 最亮，深底最易读）
+  secondary: ColorScale; // 强调：竞速红
+  tertiary: ColorScale; // 氛围：紫
 }
-export interface GridSpan {
+
+/** 颜色写法：直接色值，或语义引用（推荐后者，全局换肤只改 theme.json） */
+export type ColorValue = string | { role: ColorRole; level?: ColorLevel };
+
+/** 渐变的一档：可只写颜色（等距分布），也可写 { color, at } 定位 */
+export type GradientStop = ColorValue | { color: ColorValue; at?: number };
+
+/**
+ * 渐变：文字填充色、背景填充色、形状填充都用它。
+ * angle 用 CSS 角度（0deg 指向正上方，180deg 自上而下），只有 linear 生效。
+ */
+export interface GradientSpec {
+  kind?: "linear" | "radial"; // 默认 linear
+  angle?: number; // 默认 180（上→下）
+  stops: GradientStop[]; // 至少两档
+}
+
+/**
+ * 不透明度渐变：从 from 过渡到 to（或用 stops 自定义多段）。
+ * 实现为 CSS mask，所以文字、图片、形状都能用，不影响颜色本身。
+ */
+export interface FadeSpec {
+  kind?: "linear" | "radial"; // 默认 linear
+  angle?: number; // 默认 180（顶部为 from）
+  from?: number; // 默认 1
+  to?: number; // 默认 0
+  stops?: number[]; // 给了就覆盖 from/to，等距分布
+}
+
+/** 四边数值（px）：写一个数 = 四边相同 */
+export type Edges = number | [number, number] | [number, number, number, number];
+
+// ══════════════════════════ 1. 文本样式 ══════════════════════════
+
+/**
+ * 一段文字的完整样式。元素级写一遍 = 整块默认，run 级同名字段 = 局部覆盖。
+ * 全部可省略，省略即取 theme.presets[style] 的值，再兜底 theme 的正文预设。
+ */
+export interface TextStyleProps {
+  /** 预设名（theme.presets 的键）；写在 run 上会整组继承该预设再被同段其它字段覆盖 */
+  style?: string;
+
+  // ── 字体 ──
+  font?: string; // 字体族；省略 = theme.canvas.font（思源黑体）
+  size?: number; // 字号 px
+  weight?: number; // 100-900；写了就覆盖 bold
+  bold?: boolean; // true=900 false=400
+  italic?: boolean; // 合成斜体（skewX），中文不假斜体时靠它
+  skew?: number; // skewX 角度，负值向右倾；省略时 italic 默认 -8
+  stretchY?: number; // 纵向拉伸倍数（scaleY），1=不变形
+  tracking?: number; // 字间距（em）
+  lineHeight?: number; // 行距倍数
+  align?: "left" | "center" | "right" | "justify"; // 块内水平对齐；justify = 两侧对齐（末行默认不拉伸）
+  textCase?: "normal" | "upper" | "lower"; // 大小写转换
+  verticalAlign?: "top" | "middle" | "bottom"; // 块在自己矩形里的垂直对齐
+
+  // ── 字体颜色 ──
+  color?: ColorValue;
+  /** 字色渐变：替代 color，走 background-clip:text；给了它就忽略 color */
+  gradient?: GradientSpec;
+  /** 快捷开关：用 theme.metalGradient 的金属光泽银（等价于 gradient 填那组 stops） */
+  metal?: boolean;
+  /** 描边（-webkit-text-stroke），做「空心字/亮边字」 */
+  stroke?: { color: ColorValue; width: number };
+  /** CSS text-shadow 原样透传，如 "0 6px 26px rgba(0,0,0,.6)" */
+  shadow?: string;
+
+  // ── 透明度 ──
+  opacity?: number; // 0-1
+  /** 透明度渐变（mask）：让大字下缘自然淡出 */
+  fade?: FadeSpec;
+
+  // ── 背景填充 ──
+  /** 背景纯色（"混色版答案" 那种高亮底块） */
+  bg?: ColorValue;
+  /** 背景渐变：给了就覆盖 bg */
+  bgGradient?: GradientSpec;
+  bgRadius?: number; // px
+  bgPad?: Edges; // 底块内缩；省略 = "0.02em 0.18em"（贴着字的高亮块）
+
+  // ── 装饰线 ──
+  underline?: boolean;
+  underlineColor?: ColorValue; // 省略 = 跟随字色
+  underlineThickness?: number; // em，默认 0.06
+  underlineOffset?: number; // em，默认 0.14；调大可落到背景块下方
+  lineThrough?: boolean;
+  decorationStyle?: "solid" | "dashed" | "dotted";
+
+  // ── 变换 ──
+  rotate?: number; // 整段旋转（deg）
+}
+
+/** 一个文本 run = 样式 + 内容；"\n" 在 text 里就是换行 */
+export interface TextRun extends TextStyleProps {
+  text: string;
+}
+
+// ══════════════════════════ 2. 元素 ══════════════════════════
+
+/**
+ * 富文本块。元素级字段就是整块默认样式，data 里每段再单独覆盖。
+ * 例：`{ "type":"text", "style":"h1", "span":{...}, "data":[{"text":"单"}, {"text":"P2","color":{"role":"secondary"}}] }`
+ */
+export interface TextElement extends TextStyleProps, Placement {
+  type: "text";
+  data: TextRun[];
+  /** 每段独立成行（默认 false = 行内拼接，靠 "\n" 换行） */
+  stack?: boolean;
+}
+
+export type ImageFit =
+  | "cover" // 铺满并裁掉溢出（默认）
+  | "contain" // 完整缩放，留白
+  | "fill" // 拉伸变形填满
+  | "none" // 原始尺寸居中，裁掉溢出
+  | "tile"; // 平铺
+
+/** 四边羽化（px）：分上、右、下、左各自渐隐 */
+export interface EdgeFade {
+  top?: number;
+  right?: number;
+  bottom?: number;
+  left?: number;
+}
+
+export interface ImageElement extends Placement {
+  type: "image";
+  /** "asset/xxx.png"（相对 scene 目录）或已落地到静态目录的相对路径 */
+  data: string;
+  fit?: ImageFit;
+  position?: string; // object-position / background-position，默认 center
+  tileScale?: number; // fit:"tile" 时一张占格宽的比例，默认 0.5
+  /** true = 忽略 span，铺满整个画布（作底图） */
+  fullBleed?: boolean;
+  radius?: number; // 圆角 px
+  opacity?: number;
+  fade?: FadeSpec; // 整图透明度渐变
+  /** 边缘羽化：一个数 = 四边相同；也可分边写 */
+  feather?: number | EdgeFade;
+  /** 羽化渐入的颜色，默认画布底色 canvas.bg */
+  featherColor?: ColorValue;
+  /** true = 用 theme.overlay.scrim 压暗（底图保证文字可读）；也可自己写渐变 */
+  scrim?: boolean | string;
+  rotate?: number;
+  scale?: number;
+}
+
+export type ShapeKind = "rect" | "circle" | "ellipse" | "triangle" | "line" | "ring";
+
+/** 几何形状样式：颜色/透明度的玩法和文本一致（含渐变与透明度渐变） */
+export interface ShapeData {
+  fill?: ColorValue;
+  gradient?: GradientSpec;
+  opacity?: number;
+  fade?: FadeSpec;
+  stroke?: { color: ColorValue; width: number };
+  /** rect 专用：圆角（px 或四角数组） */
+  radius?: number | Edges;
+  /** line 专用：角度（deg，0=水平）与粗细（px，省略取 stroke.width 或 4） */
+  angle?: number;
+  thickness?: number;
+  /** triangle / ring 朝向 */
+  direction?: "up" | "down" | "left" | "right";
+}
+
+export interface ShapeElement extends Placement {
+  type: "shape";
+  shape: ShapeKind;
+  data?: ShapeData;
+}
+
+/**
+ * 图表：先占位（虚线框 + 说明），各类图表的设置项后面再定。
+ * 想留个素材位直接放图，用 type:"image" 更省事。
+ */
+export interface ChartElement extends Placement {
+  type: "chart";
+  kind?: "placeholder" | "bar" | "line" | "pie"; // 目前只实现 placeholder
+  label?: string;
+  data?: unknown;
+}
+
+/** 一条引线：起止点都写在 JSON 里，方便逐页微调 */
+export interface LeaderLine {
   from: GridPos;
   to: GridPos;
+  /** 直角折线走法："h"=先横后竖（多条线共用一条水平母线），"v"=先竖后横 */
+  via?: "h" | "v";
+  /** 端点圆点画在哪一头 */
+  dot?: "none" | "start" | "end" | "both";
+  width?: number;
+  color?: ColorValue;
+  dashed?: boolean;
+  opacity?: number;
 }
+
+/**
+ * 引线层：整幅 SVG 铺满画布，只画线不占网格；端点用网格坐标，
+ * 好对着别的元素 span 的边角对齐。
+ */
+export interface LeaderElement {
+  type: "leader";
+  /** 整层默认样式，逐条线再覆盖 */
+  via?: "h" | "v";
+  dot?: "none" | "start" | "end" | "both";
+  width?: number;
+  color?: ColorValue;
+  dashed?: boolean;
+  opacity?: number;
+  data: LeaderLine[];
+}
+
+/** 卡片里的一格：键 = 预设声明的槽位名，值 = 文本（字符串 = 单段，数组 = 富文本分段） */
+export interface CardItem {
+  index?: string | TextRun[];
+  label?: string | TextRun[];
+  title?: string | TextRun[];
+  body?: string | TextRun[];
+  value?: string | TextRun[];
+  valueLabel?: string | TextRun[];
+  /** 本卡的槽位样式覆盖（键 = 槽位名） */
+  slotStyle?: Record<string, TextStyleProps>;
+  /** 本卡自己的托板/顶线颜色覆盖 */
+  panel?: ColorValue | false;
+  accent?: ColorValue;
+  /** 预设自定义槽位 */
+  [extra: string]: unknown;
+}
+
+/**
+ * 卡片组：预设配方（common/post_engine/cards）把每张卡展开成 shape + text 基础元素，
+ * 并按调用处的 span 自适应大小 —— 复用一份配方时只改 span 和文案。
+ */
+export interface CardElement extends Placement {
+  type: "card";
+  /** 预设名，默认 theme.cards 的第一项（feature-column） */
+  preset?: string;
+  data: CardItem[];
+  /** 列数，省略 = 卡片条数（等分 span 宽度） */
+  cols?: number;
+  gap?: number; // 列间距，省略取 canvas.grid.gutter
+  pad?: number; // 卡内边距，省略取预设值
+  /** 全局槽位样式覆盖，如 { "title": { "size": 72 } } */
+  slotStyle?: Record<string, TextStyleProps>;
+  panel?: ColorValue | false;
+  accent?: ColorValue;
+}
+
+/** 页眉/页脚/页码：贴在居中可视框（9:15）的角上，位置由 theme.chrome.slots 决定 */
+export type ChromeSlot = "header" | "pagenum" | "footer" | "tagline" | (string & {});
+
+export interface ChromeElement extends TextStyleProps {
+  type: "chrome";
+  slot: ChromeSlot;
+  /** 省略时：pagenum 自动填页码，其余为空白 */
+  data?: string | TextRun[];
+}
+
+export type TemplateElement =
+  | TextElement
+  | ImageElement
+  | ShapeElement
+  | ChartElement
+  | CardElement
+  | LeaderElement
+  | ChromeElement;
 
 export interface SafeAreaSpec {
   top: number; // 比例 0-1
@@ -107,187 +334,31 @@ export interface SafeAreaSpec {
 export interface CanvasSpec {
   width: number;
   height: number;
-  bg: string; // 纸黄
+  bg: string; // 纸黄/墨黑，也是羽化默认渐入色
+  font: string; // 默认字体族
   safe: SafeAreaSpec;
   grid: { rows: number; cols: number; gutter: number };
 }
 
-export interface ColorTokens {
-  primary: ColorScale; // 正文色，默认金属灰
-  secondary: ColorScale; // 次级色
-  tertiary: ColorScale; // 主题色
-}
-
-/** 文字样式：字体角色 + 色阶 + 是否加粗/斜体 */
-export interface TextEmphasis {
-  bold?: boolean;
-  italic?: boolean;
-}
-
-/** 分段着色：一段文字 + 可选色阶/语义色覆盖（用于问号红、T 红、紫色短语等） */
-export interface Segment {
-  t: string;
-  role?: ColorRole;
-  level?: ColorLevel;
-  bold?: boolean;
-  metal?: boolean; // 金属光泽渐变填充（一级正文默认用它体现「金属光泽灰」）
-  bg?: string; // 纯背景高亮色（如 "#FFFFFF"），给这段文字加底色块
-}
-
-export interface TitleElement {
-  kind: "title";
-  content?: string;
-  segments?: Segment[];
-  span: GridSpan;
-  height: number; // 字号（高度）px
-  color?: ColorRole;
-  level?: ColorLevel;
-  emphasis?: TextEmphasis;
-  opacity?: number; // 整块不透明度（做层次：主标题最亮=1，越次要越低）
-  underline?: boolean; // 整句加下划线
-  underlineColor?: string; // 下划线颜色，默认取块主色
-  underlineOffset?: number; // 下划线相对基线的偏移（em），调大可落到色块下方
-}
-export interface SubtitleElement {
-  kind: "subtitle";
-  content?: string;
-  segments?: Segment[]; // 段内 "\n" 触发换行
-  span?: GridSpan; // 不填则紧接主标题下方
-  height: number;
-  color?: ColorRole;
-  level?: ColorLevel;
-  emphasis?: TextEmphasis;
-  opacity?: number;
-  underline?: boolean;
-  underlineColor?: string;
-  underlineOffset?: number;
-}
-export interface BodyElement {
-  kind: "body";
-  content?: string;
-  segments?: Segment[];
-  span?: GridSpan;
-  height: number;
-  color?: ColorRole;
-  level?: ColorLevel;
-  emphasis?: TextEmphasis;
-  opacity?: number;
-  underline?: boolean;
-  underlineColor?: string;
-  underlineOffset?: number;
-}
-export interface ImageElement {
-  kind: "image";
-  src: string; // "asset/…" 或 public 相对路径
-  span: GridSpan;
-  fit?: "cover" | "contain";
-  fullBleed?: boolean; // true：忽略 span，铺满整个画布（作底图层）
-  scrim?: boolean; // 作为底图时叠加压暗遮罩，保证文字可读
-}
-export interface ChartElement {
-  kind: "chart";
-  span: GridSpan;
-  label?: string; // 占位图表说明
-}
-export interface PageHeaderElement {
-  kind: "header";
-  content: string;
-  tracking?: number; // 字间距（em）
-}
-export interface PageFooterElement {
-  kind: "footer";
-  content: string;
-}
-export interface PageNumberElement {
-  kind: "pagenum";
-}
-
-/** 技术标注条目：序号 + 数值 + 英文标签（瑞士网格常用的 micro-typography） */
-export interface AnnotationItem {
-  index?: string; // 小号序号（红），如 "01"
-  value?: string; // 主数值（亮银），如 "P2 + P3"
-  label: string; // 英文标签（弱化灰、大字距），如 "DUAL MOTOR"
-}
-
-/** 底部英文标注条：按列等分排布，顶部一条细线，呼应网格列 */
-export interface AnnotationElement {
-  kind: "annotation";
-  span: GridSpan;
-  items: AnnotationItem[];
-  size?: number; // 标签字号，默认 theme.annotation.size
-  color?: ColorRole; // value 的语义色，默认 primary
-  level?: ColorLevel; // value 的色阶，默认 light
-}
-
-/** 多列文本框（优点/要点卡片）里的一列 */
-export interface FeatureItem {
-  index?: string; // 序号（强调色，瑞士网格常用的 01/02/03）
-  label?: string; // 英文小标签（弱化灰 + 大字距）
-  title: string; // 标题，走次级标题格式（粗体 + 倾斜 + 金属光泽）
-  titleSegments?: Segment[]; // 需要逐字着色时覆盖 title
-  body: string; // 正文，解释「为什么有这个优点」
-  bodySegments?: Segment[];
-  value?: string; // 卡片底部的结论词
-  valueLabel?: string; // 结论词下方的英文注
+/** 居中可视框（小红书全屏图不裁切区）：比例 + 四角文字到框边的距离（px） */
+export interface ChromeFrameSpec {
+  ratioW: number;
+  ratioH: number;
+  insetX: number;
+  insetY: number;
 }
 
 /**
- * 图片下方的多列说明卡：span 内按列等分（cols=3 且跨满三列时正好对齐网格列）。
- * 卡片顶一条强调色粗线 + 序号/英文标签，中间标题+正文，底部细线 + 结论词撑满卡片高度。
- */
-export interface FeatureElement {
-  kind: "feature";
-  span: GridSpan;
-  items: FeatureItem[];
-  titleSize?: number; // 默认 theme.feature.titleSize
-  bodySize?: number; // 默认 theme.feature.bodySize
-  indexSize?: number; // 默认 theme.feature.indexSize
-  valueSize?: number; // 默认 theme.feature.valueSize
-  pad?: number; // 卡片内边距，默认 theme.feature.pad
-  gap?: number; // 列间距，默认取 canvas.grid.gutter
-  panel?: boolean; // 半透明托板，默认 true（托板颜色见 theme.overlay.featurePanel）
-  accent?: ColorRole; // 序号/顶线颜色，默认 theme.feature.accent
-  bodyLevel?: ColorLevel; // 正文色阶，默认 theme.feature.bodyLevel
-}
-
-export type TemplateElement =
-  | TitleElement
-  | SubtitleElement
-  | BodyElement
-  | ImageElement
-  | ChartElement
-  | PageHeaderElement
-  | PageFooterElement
-  | PageNumberElement
-  | AnnotationElement
-  | FeatureElement;
-
-/**
- * 一页通用模板文档。
+ * 一页图文。
  *
- * canvas/colors 都可以省略 —— 省略时用 out/post/theme.json 的 template 段（见 post_engine/theme.ts）。
- * 想整页换底色或只调某一页的安全区，写一个同名的局部字段即可（mergeCanvas/mergeColors 做深合并）。
+ * canvas/colors 可省略 —— 省略时用 out/post/theme.json 的默认值（深合并，可只改 bg 或只改 safe）。
+ * showGrid / showMargin 是调试开关：前者画安全区+网格，后者画 9:15 可视框与页边距。
  */
 export interface TemplateDoc {
   type: "template";
   canvas?: Partial<CanvasSpec>;
   colors?: Partial<ColorTokens>;
   elements: TemplateElement[];
-  showGrid?: boolean; // 仅调试：叠加安全区/网格参考线（Studio 预览用）
-}
-
-export type Page =
-  | CoverPage
-  | TopGearCoverPage
-  | MagazinePage
-  | ComparisonPage
-  | DataFocusPage
-  | EndingPage
-  | TemplateDoc;
-
-export interface Deck {
-  slug: string;
-  title: string;
-  format: string;
-  pages: Page[];
+  showGrid?: boolean;
+  showMargin?: boolean;
 }
