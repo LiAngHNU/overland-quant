@@ -9,7 +9,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender } from "remotion";
-import { loadCjkFont } from "../../common/lib/fonts";
+import { loadCjkFont } from "../../common/post_engine/fonts";
 import { TemplateLayout } from "../../common/post_engine/layouts";
 import { hi4tCoverTemplate } from "../../common/post_engine/templates";
 import { templateCanvas } from "../../common/post_engine/theme";

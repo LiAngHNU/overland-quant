@@ -2,26 +2,21 @@
   "name": "overland-quant",
   "version": "0.1.0",
   "private": true,
-  "description": "越野车改装量化分析 — Remotion 程序化视频生成工程",
+  "description": "越野车改装量化分析 — Remotion 程序化图文出图工程（一页 scene.json = 一张 PNG）",
   "scripts": {
     "prestudio": "npx ts-node common/scripts/sync-assets.ts --all",
     "studio": "npx remotion studio",
     "sync:assets": "npx ts-node common/scripts/sync-assets.ts",
-    "render": "npx ts-node common/scripts/render.ts",
     "render:post": "npx ts-node common/scripts/render-post.ts",
     "preview:template": "npx ts-node common/scripts/render-template.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.538",
     "@remotion/cli": "4.0.538",
-    "@remotion/google-fonts": "4.0.538",
-    "@remotion/media": "4.0.538",
     "@remotion/renderer": "4.0.538",
-    "@remotion/zod-types": "4.0.538",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "4.0.538",
-    "zod": "4.5.4"
+    "remotion": "4.0.538"
   },
   "devDependencies": {
     "@remotion/eslint-config": "4.0.538",

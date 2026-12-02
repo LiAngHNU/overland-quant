@@ -2,10 +2,10 @@
  * scene 渲染管线公共工具。
  *
  * 约定（见 out/README.md）：
- * - 项目树在 out/{video,post}/<期号>-<slug>/
- * - 每个 scene 目录含 asset/、script/scene.json、成片
- * - 成片版本化临时片： <sceneId>-v<major>.<minor>.<ext>
- * - 定稿（无版本号）：  <sceneId>.<ext>
+ * - 项目树在 out/post/<期号>-<slug>/
+ * - 每个 scene 目录含 asset/、script/scene.json、出图
+ * - 版本化临时图：<sceneId>-v<major>.<minor>.<ext>
+ * - 定稿（无版本号）：<sceneId>.<ext>
  */
 
 import fs from "fs";
@@ -15,7 +15,7 @@ import { SCENE_ASSET_CACHE } from "./paths";
 export interface ProjectJson {
   slug: string;
   title: string;
-  type: "video" | "post";
+  type: "post";
   format?: string;
   scenes: { id: string; label?: string }[];
 }
@@ -64,7 +64,7 @@ export function nextVersion(sceneDir: string, sceneId: string, ext: string): str
   return `v${maxMaj}.${maxMin + 1}`;
 }
 
-/** 找 scene 目录里最高版本的成片文件（用于 --promote）。 */
+/** 找 scene 目录里最高版本的出图文件（用于 --promote）。 */
 export function latestVersionFile(
   sceneDir: string,
   sceneId: string,

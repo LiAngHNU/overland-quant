@@ -278,8 +278,8 @@ theme.json → presets[style]（可 extends 另一个预设）   →   元素级
 ## 8. 老版式（1080×1920）
 
 已删除。`PostPage` 组合、`cover-topgear / magazine / comparison / data / ending` 五种老版式和它们的
-`type` 值、`theme.json → magazine` 段一起清掉了；001 期原来那 6 张老版式页归档在
-`out/_archive/001-2nd-gen-hi4t-1080x1920/`，不再新增页面。新页一律 `type: "template"`。
+`type` 值、`theme.json → magazine` 段一起清掉了；001 期原来那 6 张老版式页的本地归档也已删除，
+需要回看就走 git 历史。新页一律 `type: "template"`。
 
 ## 9. 素材怎么进引擎
 
@@ -288,7 +288,7 @@ theme.json → presets[style]（可 extends 另一个预设）   →   元素级
 ```bash
 npm run sync:assets                                   # 默认期（out/post/001-2nd-gen-hi4t）
 npm run sync:assets -- --scene scene-02               # 只同步某一页
-npm run sync:assets -- --all                          # 扫 out/post 与 out/video 全部期
+npm run sync:assets -- --all                          # 扫 out/post 全部期
 npm run prestudio                                     # studio 启动前自动跑一次 --all
 ```
 

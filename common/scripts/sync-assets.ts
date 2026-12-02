@@ -10,14 +10,14 @@
  *   npx ts-node common/scripts/sync-assets.ts                          # 默认那期的全部 scene
  *   npx ts-node common/scripts/sync-assets.ts --scene scene-02
  *   npx ts-node common/scripts/sync-assets.ts --project out/post/001-2nd-gen-hi4t
- *   npx ts-node common/scripts/sync-assets.ts --all                    # out/post + out/video 全扫
+ *   npx ts-node common/scripts/sync-assets.ts --all                    # out/post 下全部期
  *
  * 同步是「镜像」语义：源目录里删掉的素材，缓存里的同名文件也会删掉（缓存可重建，删了不丢东西）。
  */
 
 import fs from "fs";
 import path from "path";
-import { OUT_POST_DIR, OUT_VIDEO_DIR, PUBLIC_DIR, ROOT } from "./lib/paths";
+import { OUT_POST_DIR, PUBLIC_DIR, ROOT } from "./lib/paths";
 import { readJson, syncProjectAssets, type ProjectJson } from "./lib/scene";
 
 const argv = process.argv.slice(2);
@@ -29,14 +29,11 @@ const getFlag = (flag: string): string | undefined => {
 const DEFAULT_PROJECT = path.join(OUT_POST_DIR, "001-2nd-gen-hi4t");
 
 function findProjects(): string[] {
-  const dirs = [OUT_POST_DIR, OUT_VIDEO_DIR];
   const found: string[] = [];
-  for (const d of dirs) {
-    if (!fs.existsSync(d)) continue;
-    for (const name of fs.readdirSync(d)) {
-      const full = path.join(d, name);
-      if (fs.existsSync(path.join(full, "project.json"))) found.push(full);
-    }
+  if (!fs.existsSync(OUT_POST_DIR)) return found;
+  for (const name of fs.readdirSync(OUT_POST_DIR)) {
+    const full = path.join(OUT_POST_DIR, name);
+    if (fs.existsSync(path.join(full, "project.json"))) found.push(full);
   }
   return found;
 }

@@ -4,12 +4,10 @@
 
 ```
 common/
-  assets/          # Remotion 的 publicDir：字体、公共图片、素材缓存、音频、svg
+  assets/          # Remotion 的 publicDir：字体、公共图片/矢量件、scene 素材缓存
   cookies/         # yt-dlp 的站点凭据（故意放在 publicDir 之外，不会被 staticFile 暴露）
-  motion_effect/   # 动效单元库（按数据形状分类，每个自带 schema + demo）
-  lib/             # 通用工具：主题 token、字体加载、动画/缓动封装、音效、转场
-  post_engine/     # 图文模板引擎：数据契约 types + 版式实现 layouts + 配置读取 theme
-  scripts/         # 命令行渲染脚本（出图/出片/核对图）+ 路径与 scene 工具
+  post_engine/     # 图文模板引擎：数据契约 types + 样式解析 style + 节点渲染 nodes + 版式编排 layouts + 字体门 fonts
+  scripts/         # 命令行出图脚本（出图/核对图/素材同步）+ 路径与 scene 工具
 ```
 
 ## 我该进哪个文件夹
@@ -17,9 +15,8 @@ common/
 | 我想做的事 | 去处 |
 |---|---|
 | 改某一页写什么 | 不在这里 → `out/post/<期>/scene-XX/script/scene.json` |
-| 改配色/字号/安全区 | 不在这里 → `out/post/theme.json`、`out/video/theme.json` |
-| 加一种新的图文元素（如「时间轴」） | `post_engine/types.ts`（契约）+ `layouts.tsx`（画法） |
-| 加/调一个动效 | `motion_effect/<分类>/<名字>/` |
+| 改配色/字号/安全区 | 不在这里 → `out/post/theme.json` |
+| 加一种新的图文元素（如「时间轴」） | `post_engine/types.ts`（契约）+ `style.ts`（字段→CSS）+ `nodes.tsx`（画法） |
 | 加一个渲染脚本参数 | `scripts/` |
 | 放一个跨期复用的底图/字体 | `assets/`（scene 专属素材不要放这里，放 `out/…/scene-XX/asset/`） |
 

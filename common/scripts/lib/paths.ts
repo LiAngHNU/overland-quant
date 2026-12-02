@@ -21,10 +21,9 @@ export const SRC_ENTRY = path.join(ROOT, "src/index.ts");
  */
 export const PUBLIC_DIR = path.join(ROOT, "common/assets");
 
-/** 每期节目树：数据、素材、成片都在这里 */
+/** 每期图文树：数据、素材、出图都在这里 */
 export const OUT_DIR = path.join(ROOT, "out");
 export const OUT_POST_DIR = path.join(OUT_DIR, "post");
-export const OUT_VIDEO_DIR = path.join(OUT_DIR, "video");
 
 /** scene 素材在 PUBLIC_DIR 里的落地前缀：materializeAssets 与 withSceneAssets 必须用同一个 */
 export const SCENE_ASSET_CACHE = "scenes";

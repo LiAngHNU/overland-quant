@@ -8,6 +8,7 @@ post_engine/
   theme.ts            # 摊平 out/post/theme.json，暴露 canvas/colors/presets/cards/leader/chrome/debug
   style.ts            # 样式解析（纯函数，无 JSX）：颜色/渐变/mask 渐隐/底块/装饰线/图片 fit/形状
   templateTheme.ts    # 纯计算：画布 → 安全区 → 网格 → span 矩形 / 网格点；9:15 居中可视框
+  fonts.ts            # 中文字体启动门：注入思源黑体 @font-face + await 各字重（页面 delayRender 等它）
   nodes.tsx           # 每种元素的渲染件（RichText/Text/Image/Shape/Chart/Leader/Chrome）+ 调试参考线
   layouts.tsx         # TemplateLayout：算矩形 → 分层排序 → 交给 nodes 渲染（唯一版式引擎）
   cards/              # 卡片配方：一张卡 = shape+text 基础元素的组合，跟着 span 自适应

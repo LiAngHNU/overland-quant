@@ -1,66 +1,59 @@
 # 项目结构约定
 
-`out/` 是内容项目树（素材 + 脚本 + 成片）。
+`out/` 是内容项目树（素材 + 脚本 + 出图）。
 **git 只跟踪这里的 `project.json` / `script/scene.json` / `theme.json` / 文档**，
-素材与成片（png/mp4）由根 `.gitignore` 按扩展名挡住，留在本地；`_archive/`、`_preview/` 同样不入库。
+素材与出图（png）由根 `.gitignore` 按扩展名挡住，留在本地；`_preview/` 同样不入库。
 Remotion 引擎代码在 `common/` 和 `src/`，本目录只放每期产出的内容、脚本与全局配置。
+
+> 这里曾经还有 `video/`（出片契约、剪映合成流程、视频 theme.json）和 `_archive/`（重构遗留归档），
+> 已随「本项目只做图文」一起删除。要恢复视频链路请重新设计，不要照旧文件回滚。
 
 ## 顶层结构
 
 ```
 out/
   post/       # 图文：每期一个目录 + theme.json（图文全局配置）+ CONTRACT.md（数据契约）
-  video/      # 视频：每期一个目录 + theme.json（视频全局配置）+ EDIT-SPEC.md（剪映流程）
   _shared/    # 跨期复用的公共素材/脚本/模板（逐步沉淀）
-  _archive/   # 重构遗留的旧产物归档
   _preview/   # render-template.ts 的核对图（临时，可随时删）
 ```
 
-`post/theme.json` / `video/theme.json` 是**这一类输出的全局旋钮**：画布尺寸、安全区、网格行列、
-配色、各类元素的默认字号都只写在这里，改一次所有页同时生效；某一页想例外，就在该页
-`scene.json` 里写同名字段覆盖。
+`post/theme.json` 是**图文的全局旋钮**：画布尺寸、安全区、网格行列、配色、文本预设、卡片皮、引线默认值
+都只写在这里，改一次所有页同时生效；某一页想例外，就在该页 `scene.json` 里写同名字段覆盖。
 
 ## 一期 = 一个项目文件夹
 
-命名：`<期号>-<slug>`，如 `002-hi4-t-2nd-gen`。
+命名：`<期号>-<slug>`，如 `001-2nd-gen-hi4t`。
 
 ```
-out/<video|post>/<期号>-<slug>/
-  project.json      # 项目元信息：slug / title / type / scenes 列表
-  _inbox/           # 尚未分拣到具体 scene 的原始素材（视频 b-roll 等）
+out/post/<期号>-<slug>/
+  project.json      # 项目元信息：slug / title / type("post") / format / scenes 列表
+  _inbox/           # 尚未分拣到具体 scene 的原始素材
   scene-01/
   scene-02/
   ...
 ```
 
-## 一个 scene = 素材 + 脚本 + 成片
+## 一个 scene = 素材 + 脚本 + 出图
 
-不论图文还是视频，每个 scene 目录结构一致：
+每个 scene 目录结构固定：
 
 ```
 scene-XX/
   asset/            # 你搜集的素材，按顺序命名 asset-01.<ext>、asset-02.<ext>…
   script/
-    scene.json      # 本 scene 的生成脚本（见下）
-  scene-XX-v0.0.png # 版本化临时成片（每次重渲自动递增）
+    scene.json      # 本页的版式数据（见下）
+  scene-XX-v0.0.png # 版本化临时出图（每次重渲自动递增）
   scene-XX.png      # 定稿（无版本号，promote 后生成）
 ```
 
-- 图文：一页 = 一个 scene（目录名 `scene-XX` 的 XX 就是页码；做一页加一页，`project.json` 的 `scenes`
-  和 `common/post_engine/templates/index.ts` 的注册表要一起补）。
-- 视频：一幕 = 一个 scene（scene-01.mp4 …）。
+一页 = 一个 scene（目录名 `scene-XX` 的 XX 就是页码；做一页加一页，`project.json` 的 `scenes`
+和 `common/post_engine/templates/index.ts` 的注册表要一起补）。
 
 ## script/scene.json
 
-- **图文**：直接是该页的 `TemplateDoc`（`type: "template"` + `elements[]`）。
-  本地素材用 `asset/…` 引用，如封面底图 `"data": "asset/asset-01.png"`。
-  逐字段说明见 `out/post/CONTRACT.md`。
-- **视频**：是渲染清单，声明用哪个 Remotion composition：
-  ```json
-  { "id": "scene-02", "engine": "remotion", "compositionId": "H1DriveInAnnotations",
-    "codec": "h264", "durationInFrames": 230, "inputProps": {}, "assets": ["…"] }
-  ```
-  逐字段说明见 `out/video/CONTRACT.md`；`engine: "capcut"` 的剪映合成不走 Remotion，流程见 `out/video/EDIT-SPEC.md`。
+直接是该页的 `TemplateDoc`（`type: "template"` + `elements[]`）。
+本地素材用 `asset/…` 引用，如封面底图 `"data": "asset/asset-01.png"`。
+逐字段说明见 `out/post/CONTRACT.md`。
 
 ## 图文模板（type: "template"）= 真源在这里
 
@@ -90,7 +83,7 @@ scene-XX/
 # 素材同步（scene 的 asset/ → common/assets/scenes/<slug>/<sceneId>/，镜像语义）
 npm run sync:assets                                   # 默认期 out/post/001-2nd-gen-hi4t
 npm run sync:assets -- --scene scene-02               # 只同步某一页
-npm run sync:assets -- --all                          # 扫 out/post 与 out/video 全部期
+npm run sync:assets -- --all                          # 扫 out/post 全部期
 npm run sync:assets -- --project out/post/002-xxx     # 指定期
 
 # 图文（默认项目 = out/post/001-2nd-gen-hi4t，用 --project 换一期；渲之前自动同步目标 scene）
@@ -103,11 +96,6 @@ npx ts-node common/scripts/render-post.ts --project out/post/002-xxx --all
 # 图文 · 只出核对图（不落版本号，产物在 out/_preview/）
 npx ts-node common/scripts/render-template.ts --all
 npx ts-node common/scripts/render-template.ts --scene scene-02 --grid  # 叠加安全区/网格参考线
-
-# 视频
-npx ts-node common/scripts/render.ts --project out/video/<期号>-<slug> --scene 1
-npx ts-node common/scripts/render.ts --project <path> --all --promote
-npx ts-node common/scripts/render.ts --list
 ```
 
 ## 素材如何被 Remotion 读取
@@ -126,4 +114,4 @@ Studio 走 `withSceneAssets()`（只改写路径，不复制），`render-post.t
 ## 后续方向（占位）
 
 - `_shared/assets`、`_shared/scripts`：把高频素材/脚本抽成公共件。
-- `_shared/templates`：图文排版模板 / 视频剪辑模板（按一份 JSON 直接生成整期）。
+- `_shared/templates`：图文排版模板（按一份 JSON 直接生成整期）。

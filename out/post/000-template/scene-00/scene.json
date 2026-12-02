@@ -1,0 +1,34 @@
+{
+  "type": "template",
+  "_说明": "元素定义模板",
+  "elements": [
+    {
+      "type": "text", // image(图片)/chart(图表)/shape(形状)/...(更多元素类别待完善)
+      "span": { "from": { "row": 1, "col": 1 }, "to": { "row": 1, "col": 3 } },
+      "data": [
+        {"text": "文本", "style": "预设格式1", "font": "字体a", "size": 100, "bold": true, "italic": true, "bg": true},
+        {"text": "文本", "style": "预设格式2", "font": "字体b", "size":  50, "bold": true, "italic": true, "bg": true},
+        {"text": "文本", "style": "预设格式3", "font": "字体c", "size":  20, "bold": true, "italic": true, "bg": true}
+      ]
+    },
+    {
+      "type": "image",
+      "span":  { "from": { "row": 1, "col": 1 }, "to": { "row": 1, "col": 3 } },
+      "data": "asset/asset-01.png"
+    },
+    {
+      "type": "shape",
+      "shape": "circle", // rectan(矩形)/triang(三角形)/圆角矩形...(更多形状待完善)
+      "span":  { "from": { "row": 1, "col": 1 }, "to": { "row": 1, "col": 3 } },
+      "data": {"color": "FFFFFF"}
+    },
+    {
+      "type": "chart",
+      "shape": "line-2d", // bar-2d(二维条形图)/pie-2d(二维饼状图)/histogram-2d(二维直方图)/...(更多图表待完善)
+      "span":  { "from": { "row": 1, "col": 1 }, "to": { "row": 1, "col": 3 } },
+      "data": []
+    },
+  ],
+  "showGrid": true,       // 显示网格
+  "showMargin": true      // 显示安全区边界线
+}

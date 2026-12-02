@@ -14,7 +14,7 @@
  *
  * ⚠️ Remotion 约束：
  * - 每个 scene 都要重新 selectComposition：composition 会把本次 inputProps 固化
- * - 中文字体由页面组件 delayRender 等待（common/lib/fonts.loadCjkFont）
+ * - 中文字体由页面组件 delayRender 等待（common/post_engine/fonts.loadCjkFont）
  * - scene.json 里 "asset/…" 引用的素材由 syncProjectAssets 落到 PUBLIC_DIR/scenes/<slug>/<sceneId>/
  */
 
