@@ -1,5 +1,5 @@
 /**
- * 图文（静态 PNG）数据契约 —— 真源 = out/post/<期>/scene-XX/script/scene.json。
+ * 图文元素（静态 PNG）数据结构 —— 真源 = out/post/<期>/scene-XX/script/scene.json。
  *
  * 模型只有一层：一页 = 若干「元素」，每个元素写成
  *
@@ -8,11 +8,13 @@
  *     "data": ... }
  *
  * 文本不再分 title / subtitle / body / feature 这些「种类」—— 全是 type:"text"，
- * 差别只在样式。样式可以整段写预设名（"style": "h1"），也可以逐字段覆盖
- * （字号、粗体、斜体、下划线、字色、字色渐变、背景色、背景渐变、透明度、透明度渐变…）。
+ * 差别只在样式。位置写 position 四元组（网格倍数）、叠放写 level（越小越靠上）、内容写一整段字符串；
+ * 样式可以整段引用预设名（"style": "title"），也可以省略 style 逐字段写满
+ * （字体、字高、宽高比、粗体、斜体、对齐、线条、高亮、描边、角标、字色渐变、透明度渐变…）。
  * 预设表在 out/post/theme.json → presets；卡片配方在同文件 → cards，实现在 common/post_engine/cards。
  *
  * 约定：凡省略的字段都走 theme.json 默认；想只改这一页 → 在元素上写同名字段即可。
+ * 例外是 text：除 style / highlight / outline / subscript 外，不写 style 时字段均必填。
  * 字段语义与示例见 out/post/CONTRACT.md。
  */
 
@@ -37,7 +39,7 @@ export interface GridSpan {
   to: GridPos;
 }
 
-/** 定位：span（网格，推荐）与 rect（像素，逃生舱）二选一；z 决定同一层内的叠放次序 */
+/** 定位：span（网格，推荐）与 rect（像素，逃生舱）二选一；z 决定同一层内的叠放次序（大的在上，text 用 level，越小越在上） */
 export interface Placement {
   span?: GridSpan;
   rect?: Rect;
@@ -94,6 +96,7 @@ export type Edges = number | [number, number] | [number, number, number, number]
 /**
  * 一段文字的完整样式。元素级写一遍 = 整块默认，run 级同名字段 = 局部覆盖。
  * 全部可省略，省略即取 theme.presets[style] 的值，再兜底 theme 的正文预设。
+ * 现供 theme.presets / card 槽位 / chrome / run 使用；type:"text" 元素本身走 TextElementFields。
  */
 export interface TextStyleProps {
   /** 预设名（theme.presets 的键）；写在 run 上会整组继承该预设再被同段其它字段覆盖 */
@@ -156,16 +159,84 @@ export interface TextRun extends TextStyleProps {
 
 // ══════════════════════════ 2. 元素 ══════════════════════════
 
+/** 6 位十六进制色值，不带 `#`，如 `"FFFFFF"` */
+export type HexColor = string;
+
+/** 水平对齐（horizonAlign）：left 靠左 / right 靠右 / center 居中 / justify 两侧对齐 */
+export type HorizonAlign = "left" | "right" | "center" | "justify";
+/** 垂直对齐（verticalAligh）：top 靠上 / bottom 靠下 / center 居中 */
+export type VerticalAlign = "top" | "bottom" | "center";
+/** 线条（line）：LOW 下划线 / UPP 上划线 / DEL 删除线 / "" 无线 */
+export type LineKind = "LOW" | "UPP" | "DEL" | "";
+/** 角标（subscript）：UP 上角标 / DN 下角标；省略 = 常规字体 */
+export type SubscriptKind = "UP" | "DN";
+
 /**
- * 富文本块。元素级字段就是整块默认样式，data 里每段再单独覆盖。
- * 例：`{ "type":"text", "style":"h1", "span":{...}, "data":[{"text":"单"}, {"text":"P2","color":{"role":"secondary"}}] }`
+ * 位置 = `[锚点行, 锚点列, 高, 宽]`，四值都是**网格倍数**（示例 `1.0x` 的 `x` 只是「几格」的记法，JSON 里写数字）。
+ * 锚点 `(r, c)` 指「把文本左上角放在第 r 行第 c 格的**右下角**」，再从那里向右下撑 `宽` 列 × `高` 行：
+ * `[1, 1, 5, 2]` → 左上角在 (1,1) 右下角、右下角在 (6,3) 左上角。
+ * 四个数都可以写负值或小数，便于贴着别的元素精确调整位置。
  */
-export interface TextElement extends TextStyleProps, Placement {
-  type: "text";
-  data: TextRun[];
-  /** 每段独立成行（默认 false = 行内拼接，靠 "\n" 换行） */
-  stack?: boolean;
+export type TextPosition = [row: number, col: number, height: number, width: number];
+
+/**
+ * text 元素的样式字段（逐字段写法）。
+ * 角度都不走 CSS 约定：`0°` = 由上到下、`90°` = 由左到右，解析层换算成 CSS 角度时用 `180 − 本值`。
+ */
+export interface TextElementFields {
+  /** 与 TextPresetRef 互斥：写了逐字段就不需要 style，写了 style 就走预设分支 */
+  style?: never;
+  /** 字体，如 `"思源黑粗"` */
+  font: string;
+  /** 字号，用字高像素描述，如 `420` = 字高 420px */
+  size: number;
+  /** 宽高比 = 字宽 / 字高，如 `0.8`；相对字体自然宽以字形横向缩放达成 */
+  ratio: number;
+  /** true = 加粗 */
+  bold: boolean;
+  /** true = 斜体（合成倾斜，不是伪斜字体） */
+  italic: boolean;
+  horizonAlign: HorizonAlign;
+  verticalAligh: VerticalAlign;
+  line: LineKind;
+  /** 渐变色角度：0° 上下填充（字色由上到下 a→b）、90° 左右填充（由左到右 a→b），以此类推 */
+  colorAngle: number;
+  colorA: HexColor;
+  /** 与 colorA 一致时字色相当于纯色 */
+  colorB: HexColor;
+  /** 透明度角度：0° 字色透明度由上到下 a→b、90° 由左到右 a→b，以此类推 */
+  transpAngle: number;
+  /** 0-1 */
+  transpA: number;
+  /** 与 transpA 一致时相当于同一透明度 */
+  transpB: number;
+  /** 高亮（背景色），如 `"FFFFFF"`；省略 = 不填写该字段 = 无高亮 */
+  highlight?: HexColor;
+  /** 描边色，如 `"FFFFFF"`；省略 = 不填写该字段 = 无描边 */
+  outline?: HexColor;
+  subscript?: SubscriptKind;
 }
+
+/** 预设写法：写了 style 就无需逐字段填，其余字段只作局部覆盖 */
+export type TextPresetRef = { style: string } & Partial<Omit<TextElementFields, "style">>;
+
+/**
+ * 文本块：一块文字 = 一套样式，整块内不再分段变色（要分段就拆成多个元素）。
+ * 位置与层级走 `position` / `level`（不再用 span / z），内容是一整段字符串。
+ * 样式二选一：写 `style` 引用 theme.presets 的预设（title / subtitle / header / footer / page / numbers …），
+ * 或省略 `style` 把 TextElementFields 填全；两者都写了时元素字段覆盖预设。
+ */
+export type TextElement = {
+  type: "text";
+  /** 层级：数字越小越靠上，如层级 0 的元素遮挡层级 1 的元素 */
+  level: number;
+  /** 内容文本，如 `"下一代 Hi4T 要来了？"`；`\n` = 换行 */
+  data: string;
+  position: TextPosition;
+  /** 逃生舱：写了 rect（绝对像素）或 span（旧的 from/to 对象）就忽略 position */
+  rect?: Rect;
+  span?: GridSpan;
+} & (TextElementFields | TextPresetRef);
 
 export type ImageFit =
   | "cover" // 铺满并裁掉溢出（默认）
