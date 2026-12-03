@@ -1,0 +1,203 @@
+{
+  "type": "template",
+  "elements": [
+    { "type": "chrome", "slot": "header", "data": "OVERLAND QUANT | TECH CHAT", "tracking": 0.4 },
+    { "type": "chrome", "slot": "pagenum" },
+
+    {
+      "type": "text",
+      "level": 1,
+      "data": "02 / SIDE VIEW · 主销后倾角",
+      "position": [0.05, 0, 0.3, 3],
+      "style": "label",
+      "colorAngle": 90,
+      "colorA": "E60012",
+      "colorB": "FF5A63"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "主销后倾角",
+      "position": [0.28, 0, 0.85, 1.78],
+      "style": "h1",
+      "size": 150
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "变小 ↓",
+      "position": [0.28, 1.78, 0.85, 1.22],
+      "style": "h1",
+      "size": 150,
+      "colorAngle": 90,
+      "colorA": "E60012",
+      "colorB": "8E0010"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "悬架下摆让主销轴线更接近铅垂，机械拖距随之缩短。",
+      "position": [1.15, 0, 0.42, 3],
+      "style": "body",
+      "size": 36
+    },
+
+    {
+      "type": "image",
+      "data": "asset/asset-01.png",
+      "rect": { "x": 530.4, "y": 960, "w": 960, "h": 1280 },
+      "fit": "cover",
+      "feather": { "left": 200, "right": 72, "top": 40, "bottom": 24 }
+    },
+
+    {
+      "type": "shape",
+      "shape": "line",
+      "rect": { "x": 472.2, "y": 1668.6, "w": 1080.7, "h": 2 },
+      "data": { "fill": "rgba(255,255,255,0.5)", "thickness": 2, "angle": 90 }
+    },
+    {
+      "type": "shape",
+      "shape": "line",
+      "rect": { "x": 457.4, "y": 1703.6, "w": 1024.5, "h": 2 },
+      "data": { "fill": { "role": "secondary", "level": "light" }, "thickness": 5, "angle": -95.38, "opacity": 0.92 }
+    },
+    {
+      "type": "shape",
+      "shape": "ring",
+      "rect": { "x": 909.8, "y": 1232.3, "w": 34, "h": 34 },
+      "data": { "stroke": { "color": "rgba(255,255,255,0.75)", "width": 3 }, "thickness": 3 }
+    },
+    {
+      "type": "shape",
+      "shape": "ring",
+      "rect": { "x": 995.5, "y": 2143.0, "w": 34, "h": 34 },
+      "data": { "stroke": { "color": "rgba(255,255,255,0.75)", "width": 3 }, "thickness": 3 }
+    },
+    {
+      "type": "shape",
+      "shape": "line",
+      "rect": { "x": 800.4, "y": 2159, "w": 197, "h": 2 },
+      "data": { "fill": "rgba(255,255,255,0.45)", "thickness": 1 }
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "CASTER 4.0°",
+      "rect": { "x": 550.4, "y": 2140, "w": 330, "h": 58 },
+      "size": 60,
+      "colorAngle": 0,
+      "colorA": "E60012",
+      "colorB": "8E0010",
+      "verticalAligh": "center"
+    },
+
+    {
+      "type": "text",
+      "level": 1,
+      "data": "它是什么",
+      "position": [1.68, 0, 0.22, 1.1],
+      "style": "micro",
+      "colorAngle": 90,
+      "colorA": "E60012",
+      "colorB": "FF5A63"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "从侧面看，主销轴线向后倾斜的角度。它让接地点落在转向轴线前方，形成机械拖距。",
+      "position": [1.9, 0, 0.55, 1.1],
+      "style": "body",
+      "size": 32
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "升高后为什么变小",
+      "position": [2.52, 0, 0.22, 1.1],
+      "style": "micro",
+      "colorAngle": 90,
+      "colorA": "E60012",
+      "colorB": "FF5A63"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "摆臂在 droop 位置改变了几何，主销后倾角减小；左右不一致还会直接导致跑偏。",
+      "position": [2.74, 0, 0.55, 1.1],
+      "style": "body",
+      "size": 32
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "怎么校正",
+      "position": [3.36, 0, 0.22, 1.1],
+      "style": "micro",
+      "colorAngle": 90,
+      "colorA": "E60012",
+      "colorB": "FF5A63"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "可调上支臂或偏心螺栓调整主销后倾；左右必须同时测，必要时重新定位副车架。",
+      "position": [3.58, 0, 0.42, 1.1],
+      "style": "body",
+      "size": 32
+    },
+
+    {
+      "type": "card",
+      "preset": "feature-column",
+      "rect": { "x": 105.6, "y": 2290, "w": 1230, "h": 480 },
+      "slotStyle": {
+        "index": { "size": 22 },
+        "label": { "size": 15 },
+        "title": { "size": 46 },
+        "body": { "size": 26 },
+        "value": { "size": 36 },
+        "valueLabel": { "size": 15 }
+      },
+      "data": [
+        {
+          "index": "01",
+          "label": "HIGH-SPEED",
+          "title": "高速发飘",
+          "body": "拖距缩短，直线稳定性下降；侧风、路面起伏更容易让车跑偏，长途需要不断修正。",
+          "value": "循迹变差",
+          "valueLabel": "STRAIGHT-LINE"
+        },
+        {
+          "index": "02",
+          "label": "RETURN SLOW",
+          "title": "回正变慢",
+          "body": "出弯松手后方向盘回正力不足，转向手感变轻；左右 caster 不等会持续向一侧跑。",
+          "value": "回正不足",
+          "valueLabel": "CASTER TRAIL"
+        },
+        {
+          "index": "03",
+          "label": "BRAKE DIVE",
+          "title": "制动点头",
+          "body": "升高改变 anti-dive 几何，急刹时点头更大，caster 的动态变化更明显，车身姿态更难控。",
+          "value": "姿态变差",
+          "valueLabel": "ANTI-DIVE"
+        }
+      ]
+    },
+
+    {
+      "type": "text",
+      "level": 1,
+      "data": "Caster 变小，跑高速最先有感觉；左右不等，比数值偏小更危险。",
+      "position": [5.83, 0, 0.3, 2.8],
+      "style": "label",
+      "size": 26
+    },
+
+    { "type": "chrome", "slot": "footer" }
+  ],
+  "showGrid": false,
+  "showMargin": false
+}

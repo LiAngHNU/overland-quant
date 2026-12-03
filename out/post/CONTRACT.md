@@ -20,16 +20,19 @@ npx ts-node common/scripts/render-template.ts --scene scene-02 --grid   # 出一
 
 ## 1. 一条规则：元素只有一种形状
 
-每个元素都是 `{ "type": …, "span": …, "data": … }`。文本**不再分** title / subtitle / body / feature 这些种类，
+每个元素都是 `{ "type": …, "position" | "span" | "rect": …, "data": … }`。文本**不再分** title / subtitle / body / feature 这些种类，
 全是 `type: "text"`，长得不一样只是因为样式不一样。
 
-样式来自三层，后者覆盖前者：
+文本有两套写法，引擎都认：
 
-```
-theme.json → presets[style]（可 extends 另一个预设）   →   元素级同名字段   →   data[] 里每个 run 的同名字段
-```
+| 写法 | 位置 | data | 样式 | 用在哪 |
+|---|---|---|---|---|
+| **新契约**（推荐） | `position: [row, col, 高, 宽]` | 一整段字符串 | 逐字段（font/size/ratio…）或 `style` 预设 | 002 起的新页 |
+| 旧契约（兼容） | `span: {from,to}` | `TextRun[]` 富文本数组 | `TextStyleProps`（color/gradient/metal…） | 001 期保留不动 |
 
-所以「元素上写一遍 `size`，run 里只改颜色」是推荐写法；run 里没写的字段不会抹掉上层默认值。
+新契约的样式三层：`theme.presets[style]`（可 extends） → 元素级同名字段。没有 run 级；
+一段里要换颜色/字号就拆成两个 text 元素，用 `position` 摆到一起。
+旧契约仍是「预设 → 元素 → run」三层，run 里可逐字着色（001 的红色 P2 就是这么来的）。
 
 ## 2. 坐标系统
 
@@ -38,7 +41,7 @@ theme.json → presets[style]（可 extends 另一个预设）   →   元素级
 │  ↑ top 内缩 = height × safe.top（0.135 → 454.4px）                             │
 │  ┌──────────────── 安全区 safeRect ─────────────────┐                           │
 │  │  6 行 × 3 列网格，gutter=24                       │  ← 元素摆在这里           │
-│  │  cellW=444.8  cellH=381.1  行距=405.1              │                          │
+│  │  cellW=437.6  cellH=381.1  列距=461.6 行距=405.1  │                          │
 │  └──────────────────────────────────────────────────┘                           │
 │  ↓ bottom 内缩 = height × safe.bottom（0.15 → 504.9px）                         │
 └─────────────────────────────────────────────────────────────────────────────────┘
@@ -48,8 +51,14 @@ theme.json → presets[style]（可 extends 另一个预设）   →   元素级
   上例 = 第 2~3 行 × 第 1~3 列，正好占满宽度。
 - **行/列可写小数**（`"row": 4.75`）做微调。`from.row == to.row` 时高度就是一格（`cellH`），
   所以 `"row": 4.05 → 4.05` 是合法且常用的「往下挪一点点」。
-- `rect`：`{ "x": 300, "y": 900, "w": 1200, "h": 400 }` 绝对像素，逃生舱；写了就忽略 `span`。
-- `z`：同一图层内的叠放次序（大的在上）。跨图层由类型决定，见 §4。
+- `position`（新 text 契约）：`[row, col, 高, 宽]`，四个值都是网格倍数，可负可小数。
+  **左上角 = 第 row 行第 col 格的右下角**；**右下角 = 第 (row+高) 行第 (col+宽) 格的左上角**。
+  例：`[1, 1, 5, 2]` → 从 (1,1) 格的右下角撑到 (6,3) 格的左上角。
+  换算：`x = originX + (col-1)·pitchX + cellW`，`w = 宽·pitchX`；y 同理。
+  所以 `col: 0` 会落在安全区左边往外一个 gutter（105.6px），`col: 1` 才是第 1 格右边（567.2px）。
+  想贴着安全区左缘写字，写 `col: 0.05` 左右；想占满整宽，写 `col: 0, 宽: 3`。
+- `rect`：`{ "x": 300, "y": 900, "w": 1200, "h": 400 }` 绝对像素，逃生舱；写了就忽略 `position` / `span`。
+- `level`（新 text）：数字越小越靠上（0 压 1）；旧元素仍用 `z`（大的在上）。跨图层由类型决定，见 §4。
 - 页眉/页码/页脚不占网格，贴在「居中 9:15 可视框」的角上（见 §5 `chrome`）。
 
 ⚠️ `span` 的 `to.row` 和引线端点的 `row` 是同一套线性映射但含义不同：
@@ -82,39 +91,57 @@ theme.json → presets[style]（可 extends 另一个预设）   →   元素级
 图层固定为：**image → shape → chart → card → text → leader → chrome**（写在数组哪个位置都不影响），
 同层想压到上面就给 `z`。
 
-### 4.1 `text` —— 富文本块
+### 4.1 `text` —— 文本块
+
+**新契约（002 起）**：`position` + `level` + 单段 `data`，样式逐字段写满或引用 `style` 预设。
 
 ```json
 {
   "type": "text",
+  "level": 1,
+  "data": "主销内倾角",
+  "position": [0.28, 0, 0.85, 1.78],
   "style": "h1",
-  "span": { "from": { "row": 1, "col": 1 }, "to": { "row": 1, "col": 3 } },
-  "verticalAlign": "top",
-  "data": [
-    { "text": "单电机 " },
-    { "text": "P2", "metal": false, "color": { "role": "secondary", "level": "mid" } },
-    { "text": " 混动\n 4 大" },
-    { "text": "缺点", "metal": false, "color": { "role": "tertiary", "level": "light" } }
-  ]
+  "size": 150,
+  "colorAngle": 90,
+  "colorA": "E60012",
+  "colorB": "8E0010"
 }
 ```
 
-`data` 里每个 run = 样式 + 内容；run 之间默认**行内拼接**，`text` 里的 `\n` 就是换行
-（引擎先按 `\n` 切成行再排版，所以带斜体/旋转的段不会把行距撑开）。`"stack": true` 时每个 run 独占一行。
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `level` | ✅ | 越小越靠上（0 遮挡 1） |
+| `data` | ✅ | 一整段字符串；`\n` 换行 |
+| `position` | ✅ | `[row, col, 高, 宽]`，语义见 §2 |
+| `style` | ❌ | theme.presets 的键；写了就只填想覆盖的字段 |
+| `font` | 无 style 时 ✅ | 字体名；「思源黑 / 思源黑粗 / Noto」都会落到已加载的 Noto Sans SC |
+| `size` | 同上 | 字高 px |
+| `ratio` | 同上 | 字宽 / 字高；渲染成 `scaleX(ratio)`，1 = 不改字形宽度 |
+| `bold` `italic` | 同上 | 加粗（900/400）/ 合成斜体 `skewX(-8deg)` |
+| `horizonAlign` | 同上 | `left` / `right` / `center` / `justify` |
+| `verticalAligh` | 同上 | `top` / `bottom` / `center`（拼写就是 Aligh） |
+| `line` | 同上 | `LOW` 下划线 / `UPP` 上划线 / `DEL` 删除线 / `""` 无 |
+| `colorAngle` `colorA` `colorB` | 同上 | 字色渐变。角度 0°=上下、90°=左右（解析时换算成 `180-angle`）；A/B 相同 = 纯色。颜色写 6 位 hex **不带 #** |
+| `transpAngle` `transpA` `transpB` | 同上 | 透明度渐变（CSS mask），角度同上，0-1；A/B 都是 1 等于不透明 |
+| `highlight` | ❌ | 高亮底色，6 位 hex 不带 # |
+| `outline` | ❌ | 描边色；线宽按字号 3.5% 自动给 |
+| `subscript` | ❌ | `UP` 上角标 / `DN` 下角标（字号缩到 62%） |
 
-元素级和 run 级共用同一套样式字段（`TextStyleProps`）：
+**旧契约（001 兼容）**：`span` + `data: TextRun[]`，run 里可逐字着色，样式用 `TextStyleProps`
+（`color` / `gradient` / `metal` / `verticalAlign` / `underline`…）。新页不要再写这种格式，下表只留给回看 001：
 
 | 组 | 字段 | 说明 |
 |---|---|---|
-| 引用 | `style` | 预设名（theme.presets 的键）。省略 = 上层预设，最终兜底 `body` |
+| 引用 | `style` | 预设名（theme.presets 的键），最终兜底 `body` |
 | 字体 | `font` `size` `weight` `bold` | `size` 是 px；`weight` 100-900，写了覆盖 `bold`（true=900 / false=400） |
-| 倾斜 | `italic` `skew` `stretchY` | `italic` = `skewX(-8deg)` 合成斜体（不是伪斜字体）；`skew` 直接给角度；`stretchY` 纵向拉伸倍数 |
-| 排布 | `tracking` `lineHeight` `align` `textCase` `verticalAlign` | tracking 单位 em；lineHeight 倍数；`align` = `left/center/right/justify`（`justify` 两侧对齐，末行不拉伸；写在 run 上只管它所在那一行）；`verticalAlign` = 块在自己矩形里的垂直对齐（top/middle/bottom） |
-| 字色 | `color` `gradient` `metal` | `color` 见 §6；`gradient` 用渐变填充字形（`background-clip:text`），给了就忽略 `color`；`metal:true` = 直接用 `theme.metalGradient` |
-| 字饰 | `stroke` `shadow` | `stroke:{color,width}` 描边（px）；`shadow` 原样透传 CSS text-shadow |
-| 透明 | `opacity` `fade` | `fade` 是**透明度渐变**（CSS mask），`{angle, from, to}` 或 `{stops:[1,.4,0]}`，不影响颜色本身 |
-| 底块 | `bg` `bgGradient` `bgRadius` `bgPad` | 高亮底色/渐变；高度跟 `lineHeight` 走（整行包满，不会只盖半截），宽度 = 字宽 + `bgPad`；`bgPad` 省略 = `0.02em 0.18em` |
-| 装饰线 | `underline` `underlineColor` `underlineThickness` `underlineOffset` `lineThrough` `decorationStyle` | 粗细/偏移单位是 em；`underlineOffset` 调大可落到背景块下方 |
+| 倾斜 | `italic` `skew` `stretchX` `stretchY` | `italic` = `skewX(-8deg)` 合成斜体；`skew` 直接给角度；`stretchX/Y` 横向/纵向拉伸倍数 |
+| 排布 | `tracking` `lineHeight` `align` `textCase` `verticalAlign` | tracking 单位 em；lineHeight 倍数；`align` 写在块级行上；`verticalAlign` 取 top/middle/bottom |
+| 字色 | `color` `gradient` `metal` | `gradient` 走 `background-clip:text`；`metal:true` = 用 `theme.metalGradient` |
+| 字饰 | `stroke` `shadow` | 描边（px）/ 原样透传 text-shadow |
+| 透明 | `opacity` `fade` | `fade` 是透明度渐变（CSS mask） |
+| 底块 | `bg` `bgGradient` `bgRadius` `bgPad` | 高亮底色/渐变；`bgPad` 省略 = `0.02em 0.18em` |
+| 装饰线 | `underline` `overline` `underlineColor` `underlineThickness` `underlineOffset` `lineThrough` `decorationStyle` | 粗细/偏移单位 em |
 | 变换 | `rotate` | 整段旋转（deg） |
 
 ### 4.2 `image` —— 图片
@@ -253,7 +280,8 @@ theme.json → presets[style]（可 extends 另一个预设）   →   元素级
 | `secondary` | 强调竞速红 | 暗红 | 正红（序号、顶线、关键词） | 亮红 |
 | `tertiary` | 氛围紫 | 暗紫 | 中紫（次级短语） | 亮紫 |
 
-凡颜色都写 `{ "role": "secondary", "level": "mid" }`，`level` 省略 = `mid`；也接受直接 hex（局部临时色）。
+凡颜色（卡片 / shape / 旧契约文本）都写 `{ "role": "secondary", "level": "mid" }`，`level` 省略 = `mid`；也接受直接 hex。
+新 text 契约的 `colorA/colorB/highlight/outline` 直接写 6 位 hex（不带 #），因为它们要参与渐变。
 全局换肤只改 `theme.json → colors` 一处。
 
 ## 7. 常见调试动作
@@ -263,17 +291,19 @@ theme.json → presets[style]（可 extends 另一个预设）   →   元素级
 | 所有页正文再亮一点 | `theme.json → colors.primary.light` |
 | 卡片标题字号统一变小 | `theme.json → presets.card-title.size` |
 | 只有这一页的卡片标题小 | 本页 `card.slotStyle.title.size`（或某一张卡 → `data[i].slotStyle`） |
-| 大字想带金属光泽 | run 上写 `"metal": true`；想更暗改 `theme.json → metalGradient.stops` |
-| 标题两行行距太松 | `presets.h1.lineHeight`（1.06 起调） |
-| 文字块在自己网格里偏上/偏下 | 元素上写 `verticalAlign: top|middle|bottom` |
+| 大字想带金属光泽 | `style` 用 `h1/h2/card-title` 这类自带 `metal:true` 的预设；想更暗改 `theme.json → metalGradient.stops` |
+| 标题两行行距太松 | `presets.h1.lineHeight`（1.06 起调）；新 text 元素也可写 `style` + 元素级覆盖 |
+| 新 text 想微调位置 | 改 `position` 的 row/col/高/宽，四个值都可写小数（如 `[0.28, 0.05, 0.85, 2.9]`） |
+| 文字块在自己框里偏上/偏下 | 新 text 写 `verticalAligh: top|center|bottom`；旧文本写 `verticalAlign` |
+| 一段字里想换颜色 | 拆成两个 `text` 元素，用 `position` 并排（新契约不支持 run 内变色） |
 | 页眉/页码想往框里挪 | `theme.json → chrome.frame.insetY`（往下）/ `insetX`（往内）；框本身改 `ratioW:ratioH` |
 | 页眉压住首行内容 | `theme.json → canvas.safe.top` 调大（网格整体下移，行高会变矮） |
 | 底部内容被小红书文案挡住 | `theme.json → canvas.safe.bottom` 调大 |
 | 这一页图片想再高一点 | 本页 `image.span.to.row` 写成小数（如 `3.3`） |
 | 图片想融进底色 | `image.feather` 逐边给 px，必要时配 `featherColor` |
 | 引线想换走法或挪端点 | 本页 `leader.data[].via` 和 `from`/`to` 的 row/col；线宽颜色改 `theme.json → leader` |
-| 素材还没到先把版式定稿 | 放一个 `type:"image"`（`data:"asset/asset-01.png"`），图到了丢进 `asset/` 再跑 sync-assets |
-| 网格想换成 8 行 | `theme.json → canvas.grid.rows`（所有 span 行号要重排） |
+| 素材还没到先把版式定稿 | 放一个 `type:"chart"` 占位（虚线框 + label），图到了再换成 `type:"image"` 并放进 `asset/` |
+| 网格想换成 8 行 | `theme.json → canvas.grid.rows`（所有 span/position 行号要重排） |
 
 ## 8. 老版式（1080×1920）
 

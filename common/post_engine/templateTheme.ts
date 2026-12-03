@@ -9,7 +9,7 @@
  *    point 要写成该 span 的下一个行号减去一点点（见 CONTRACT.md 的引线小节）。
  */
 
-import type { CanvasSpec, ChromeFrameSpec, GridPos, GridSpan, Rect, SafeAreaSpec } from "./types";
+import type { CanvasSpec, ChromeFrameSpec, GridPos, GridSpan, Rect, SafeAreaSpec, TextPosition } from "./types";
 
 export type { Rect } from "./types";
 
@@ -79,5 +79,31 @@ export function gridPoint(pos: GridPos, m: GridMetrics): { x: number; y: number 
   return {
     x: m.originX + (pos.col - 1) * (m.cellW + m.gutter),
     y: m.originY + (pos.row - 1) * (m.cellH + m.gutter),
+  };
+}
+
+/** 网格「角点」：第 r 行第 c 格的右下角；r=0 / c=0 会落到安全区外一个 gutter 处 */
+const cornerX = (col: number, m: GridMetrics): number =>
+  m.originX + (col - 1) * (m.cellW + m.gutter) + m.cellW;
+const cornerY = (row: number, m: GridMetrics): number =>
+  m.originY + (row - 1) * (m.cellH + m.gutter) + m.cellH;
+
+/**
+ * 新 text 契约的 position → 像素矩形。
+ * `[row, col, height, width]`：左上角 = 第 row 行第 col 格的右下角，
+ * 右下角 = 第 (row+height) 行第 (col+width) 格的左上角。
+ * 负值会让框朝反方向展开，这里用 min/abs 归一化，四值都可写小数。
+ */
+export function textPositionRect(pos: TextPosition, m: GridMetrics): Rect {
+  const [row, col, height, width] = pos;
+  const x0 = cornerX(col, m);
+  const x1 = cornerX(col + width, m);
+  const y0 = cornerY(row, m);
+  const y1 = cornerY(row + height, m);
+  return {
+    x: Math.min(x0, x1),
+    y: Math.min(y0, y1),
+    w: Math.abs(x1 - x0),
+    h: Math.abs(y1 - y0),
   };
 }

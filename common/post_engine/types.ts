@@ -109,6 +109,7 @@ export interface TextStyleProps {
   bold?: boolean; // true=900 false=400
   italic?: boolean; // 合成斜体（skewX），中文不假斜体时靠它
   skew?: number; // skewX 角度，负值向右倾；省略时 italic 默认 -8
+  stretchX?: number; // 横向拉伸倍数（scaleX），1=不变形；新 text 契约的 ratio 映射到这里
   stretchY?: number; // 纵向拉伸倍数（scaleY），1=不变形
   tracking?: number; // 字间距（em）
   lineHeight?: number; // 行距倍数
@@ -145,6 +146,7 @@ export interface TextStyleProps {
   underlineColor?: ColorValue; // 省略 = 跟随字色
   underlineThickness?: number; // em，默认 0.06
   underlineOffset?: number; // em，默认 0.14；调大可落到背景块下方
+  overline?: boolean; // 上划线（新契约 line:"UPP"）
   lineThrough?: boolean;
   decorationStyle?: "solid" | "dashed" | "dotted";
 

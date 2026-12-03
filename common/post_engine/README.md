@@ -16,7 +16,7 @@ post_engine/
     featureColumn.tsx #   feature-column 配方（顶条→序号+标签→标题→细线→正文→结论词）
     index.tsx         #   注册表 + CardGroup（按 cols 等分 span 矩形，逐卡拉配方）
   templates/
-    index.ts          # 注册表：import out 下的 scene.json → hi4tScenes（Studio 组合由此生成）
+    index.ts          # 注册表：import out 下的 scene.json → allScenes（Studio 组合由此生成）
     loadScene.ts      # 把 JSON 里的 "asset/…" 改写成 public 路径（与脚本的 materializeAssets 对齐）
 ```
 

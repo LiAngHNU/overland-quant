@@ -1,0 +1,152 @@
+{
+  "type": "template",
+  "elements": [
+    { "type": "chrome", "slot": "header", "data": "OVERLAND QUANT | TECH CHAT", "tracking": 0.4 },
+    { "type": "chrome", "slot": "pagenum" },
+
+    {
+      "type": "text",
+      "level": 1,
+      "data": "03 / TOP VIEW · 束角",
+      "position": [0.05, 0, 0.3, 3],
+      "style": "label",
+      "colorAngle": 90,
+      "colorA": "E60012",
+      "colorB": "FF5A63"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "束角会变",
+      "position": [0.28, 0, 0.85, 1.35],
+      "style": "h1",
+      "size": 150
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "而且会乱变",
+      "position": [0.28, 1.35, 0.85, 1.65],
+      "style": "h1",
+      "size": 150,
+      "colorAngle": 90,
+      "colorA": "E60012",
+      "colorB": "8E0010"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "转向拉杆与摆臂角度一变，静态前束和跳动转向一起改。",
+      "position": [1.15, 0, 0.42, 3],
+      "style": "body",
+      "size": 36
+    },
+
+    {
+      "type": "image",
+      "data": "asset/asset-01.png",
+      "rect": { "x": 105.6, "y": 1040, "w": 1384.8, "h": 779 },
+      "fit": "cover",
+      "feather": { "top": 48, "bottom": 48 }
+    },
+
+    {
+      "type": "text",
+      "level": 1,
+      "data": "静态前束",
+      "position": [3.6, 0, 0.2, 1.45],
+      "style": "micro",
+      "colorAngle": 90,
+      "colorA": "E60012",
+      "colorB": "FF5A63"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "升高后转向拉杆的有效长度与角度改变，前轮可能内八或外八。",
+      "position": [3.8, 0, 0.42, 1.45],
+      "style": "body",
+      "size": 28
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "跳动转向 / bump steer",
+      "position": [3.6, 1.55, 0.2, 1.45],
+      "style": "micro",
+      "colorAngle": 90,
+      "colorA": "E60012",
+      "colorB": "FF5A63"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "悬架压缩/回弹时 toe 随行程变化，直线行驶时车轮自己左右摆。",
+      "position": [3.8, 1.55, 0.42, 1.45],
+      "style": "body",
+      "size": 28
+    },
+
+    {
+      "type": "card",
+      "preset": "feature-column",
+      "cols": 4,
+      "rect": { "x": 105.6, "y": 2170, "w": 1384.8, "h": 480 },
+      "slotStyle": {
+        "index": { "size": 20 },
+        "label": { "size": 14 },
+        "title": { "size": 38 },
+        "body": { "size": 24 },
+        "value": { "size": 32 },
+        "valueLabel": { "size": 14 }
+      },
+      "data": [
+        {
+          "index": "01",
+          "label": "STRAIGHT",
+          "title": "直线不稳",
+          "body": "toe-out 会让车抢方向，toe-in 过多则转向迟钝；高速需要频繁修正。",
+          "value": "抢方向",
+          "valueLabel": "TOE ANGLE"
+        },
+        {
+          "index": "02",
+          "label": "TIRE WEAR",
+          "title": "轮胎偏磨",
+          "body": "前束错误会磨出羽状、锯齿状胎面；升高的 AT 胎更贵，别拿轮胎试错。",
+          "value": "偏磨加剧",
+          "valueLabel": "FEATHER WEAR"
+        },
+        {
+          "index": "03",
+          "label": "BUMP STEER",
+          "title": "跳动转向",
+          "body": "过坎、压弯时 toe 随行程变化，方向盘抖动；硬桥车还可能诱发死亡抖动。",
+          "value": "动态乱变",
+          "valueLabel": "BUMP STEER"
+        },
+        {
+          "index": "04",
+          "label": "ESP / ADAS",
+          "title": "传感器失准",
+          "body": "方向盘角度与实际行驶方向不一致，ESP/ADAS 可能误判，需要重新标定。",
+          "value": "需要标定",
+          "valueLabel": "CALIBRATION"
+        }
+      ]
+    },
+
+    {
+      "type": "text",
+      "level": 1,
+      "data": "硬桥车还要看 panhard 杆角度；升高后先做 bump steer 测试，再谈四轮定位。",
+      "position": [5.72, 0, 0.26, 2.8],
+      "style": "label",
+      "size": 26
+    },
+
+    { "type": "chrome", "slot": "footer" }
+  ],
+  "showGrid": false,
+  "showMargin": false
+}

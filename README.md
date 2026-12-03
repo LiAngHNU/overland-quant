@@ -49,7 +49,7 @@ npm run preview:template -- --all             # 只出核对图（out/_preview/�
 
 1. 建目录：`out/post/<期号>-<slug>/project.json` + 每页一个 `scene-XX/script/scene.json`（结构见 `out/README.md`）。
 2. 素材丢进 `scene-XX/asset/asset-01.png`，在 JSON 里写 `"data": "asset/asset-01.png"`。
-3. 在 `common/post_engine/templates/index.ts` 的 `hi4tScenes`（或新写一份同结构的注册数组）里登记这一页。
+3. 在 `common/post_engine/templates/index.ts` 的 `allScenes`（或新写一份同结构的注册数组）里登记这一页。
 4. `npm run studio` → 出现 `post-<期号>-<slug>-scene-XX`；改 JSON 即时热更。
 5. 满意后 `npm run render:post -- --scene N --promote`。
 

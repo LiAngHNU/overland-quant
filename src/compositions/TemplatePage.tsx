@@ -11,12 +11,12 @@ import React, { useEffect, useMemo, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender } from "remotion";
 import { loadCjkFont } from "../../common/post_engine/fonts";
 import { TemplateLayout } from "../../common/post_engine/layouts";
-import { hi4tCoverTemplate } from "../../common/post_engine/templates";
+import { allScenes } from "../../common/post_engine/templates";
 import { templateCanvas } from "../../common/post_engine/theme";
 import type { TemplateDoc } from "../../common/post_engine/types";
 
 export const TemplatePage: React.FC<{ page?: TemplateDoc; pageNo?: number; total?: number }> = ({
-  page = hi4tCoverTemplate,
+  page = allScenes[0].doc,
   pageNo = 1,
   total = 8,
 }) => {

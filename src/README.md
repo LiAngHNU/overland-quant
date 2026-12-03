@@ -13,7 +13,7 @@ src/
 ## Root.tsx 里只有一个区块：图文模板
 
 `TemplatePage`（空壳，Props 面板里可临时试排版）+ 每页一个 `post-<期号>-<slug>-scene-XX`。
-这些组合由 `common/post_engine/templates/index.ts` 的 `hi4tScenes` 数组自动生成（id 前缀在同文件的
+这些组合由 `common/post_engine/templates/index.ts` 的 `allScenes` 数组自动生成（id 前缀在同文件的
 `templateCompositionId` 里拼）—— **新增一页不需要改 Root.tsx**，只在那份注册表里加一行。
 上一代 1080×1920 固定版式（`PostPage`）已随契约重构删除。
 

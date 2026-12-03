@@ -9,7 +9,7 @@ import React from "react";
 import { AbsoluteFill, staticFile } from "remotion";
 import { chromeTheme, debugTheme, leaderTheme } from "./theme";
 import { centerFrame, gridMetrics, gridPoint, gridRect, safeRect, type GridMetrics, type Rect } from "./templateTheme";
-import { colorOr, mergeStyle, pickStyle, resolveImage, resolvePreset, resolveShape, resolveText } from "./style";
+import { colorOr, contractTextStyle, mergeStyle, pickStyle, resolveImage, resolvePreset, resolveShape, resolveText } from "./style";
 import type {
   CanvasSpec,
   ChartElement,
@@ -111,9 +111,63 @@ export const RichText: React.FC<{
 
 // ── text ──
 
+/**
+ * 新契约：data 是一整段字符串，样式来自 contractTextStyle（字段或预设）。
+ * 换行直接切块级行，避免带 transform 的 inline-block 自己跨行把行距撑开。
+ */
+export const ContractTextNode: React.FC<{ el: TextElement; rect: Rect; ctx: RenderCtx }> = ({ el, rect, ctx }) => {
+  const { style, subscript } = contractTextStyle(el);
+  const { css, box } = resolveText(style, ctx.colors, ctx.canvas);
+  const align = style.align ?? "left";
+  const size = style.size ?? 40;
+  const lines = (el as unknown as { data: string }).data.split("\n");
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: rect.x,
+        top: rect.y,
+        width: rect.w,
+        height: rect.h,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: VALIGN[style.verticalAlign ?? "middle"],
+        overflow: "visible",
+      }}
+    >
+      <div style={{ width: "100%", textAlign: align }}>
+        {lines.map((line, i) => {
+          const lineCss: React.CSSProperties = subscript
+            ? {
+                ...css,
+                fontSize: size * 0.62,
+                position: "relative",
+                top: subscript === "UP" ? "-0.34em" : "0.2em",
+              }
+            : css;
+          const glyph = (
+            <span style={{ ...lineCss, display: "inline-block" }}>{line || "\u00A0"}</span>
+          );
+          return (
+            <div key={i} style={{ textAlign: align }}>
+              {box ? <span style={{ ...box, display: "inline-block" }}>{glyph}</span> : glyph}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 export const TextNode: React.FC<{ el: TextElement; rect: Rect; ctx: RenderCtx }> = ({ el, rect, ctx }) => {
+  // 新契约 data 是字符串；旧页（001）data 是 TextRun[]，继续走 RichText
+  if (typeof (el as { data?: unknown }).data === "string") {
+    return <ContractTextNode el={el} rect={rect} ctx={ctx} />;
+  }
   // 预设里的 verticalAlign 也要生效（如 note/body 贴顶），所以这里合并预设而不是只看元素字段
   const base = mergeStyle<TextStyleProps>(resolvePreset(el.style ?? "body"), pickStyle(el));
+  const legacy = el as TextElement & { data: TextRun[]; stack?: boolean };
   return (
     <div
       style={{
@@ -129,7 +183,7 @@ export const TextNode: React.FC<{ el: TextElement; rect: Rect; ctx: RenderCtx }>
       }}
     >
       <div style={{ textAlign: base.align }}>
-        <RichText base={base} runs={el.data} ctx={ctx} stack={el.stack} />
+        <RichText base={base} runs={legacy.data} ctx={ctx} stack={legacy.stack} />
       </div>
     </div>
   );

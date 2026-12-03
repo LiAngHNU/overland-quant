@@ -67,7 +67,7 @@ scene-XX/
 - JSON 里素材仍写 `asset/…`；Studio / `render-template.ts` 走 `withSceneAssets()` 改写成 public 路径，
   `render-post.ts` 走 `materializeAssets()` 真正落地——两条路最终指向同一个文件。
 - 新增一页：写好 `scene-XX/script/scene.json`（`type: "template"`），在 `common/post_engine/templates/index.ts`
-  的 `hi4tScenes` 里注册一行，Studio 就会出现 `post-<期号>-<slug>-scene-XX` 组合。
+  的 `allScenes` 里注册一行，Studio 就会出现 `post-<期号>-<slug>-scene-XX` 组合。
 - 版式能力（网格、富文本、卡片配方、引线）在 `common/post_engine/`，属于引擎，不随期号变。
 - 版式的默认值（画布/安全区/配色/预设/卡片皮）在 `out/post/theme.json`，读取入口是 `common/post_engine/theme.ts`。
 

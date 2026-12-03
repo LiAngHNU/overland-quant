@@ -1,0 +1,13 @@
+{
+  "slug": "susp-lift",
+  "title": "悬架升高前，先问问改装店，知不知道这些东西",
+  "format": "rednote_9x16",
+  "type": "post",
+  "scenes": [
+    { "id": "scene-01", "label": "封面", "type": "template" },
+    { "id": "scene-02", "label": "主销内倾角 KPI", "type": "template" },
+    { "id": "scene-03", "label": "主销后倾角 Caster", "type": "template" },
+    { "id": "scene-04", "label": "束角 Toe", "type": "template" },
+    { "id": "scene-05", "label": "总结", "type": "template" }
+  ]
+}

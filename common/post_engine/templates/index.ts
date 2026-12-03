@@ -12,16 +12,15 @@ import scene01 from "../../../out/post/001-2nd-gen-hi4t/scene-01/script/scene.js
 import scene02 from "../../../out/post/001-2nd-gen-hi4t/scene-02/script/scene.json";
 import scene03 from "../../../out/post/001-2nd-gen-hi4t/scene-03/script/scene.json";
 import scene04 from "../../../out/post/001-2nd-gen-hi4t/scene-04/script/scene.json";
+import susp01 from "../../../out/post/002-susp-lift/scene-01/script/scene.json";
+import susp02 from "../../../out/post/002-susp-lift/scene-02/script/scene.json";
+import susp03 from "../../../out/post/002-susp-lift/scene-03/script/scene.json";
+import susp04 from "../../../out/post/002-susp-lift/scene-04/script/scene.json";
+import susp05 from "../../../out/post/002-susp-lift/scene-05/script/scene.json";
 
-/** out/post/ 下的项目文件夹名，拼进 Studio 组合 id，一眼看得出是哪一期 */
-const PROJECT = "001-2nd-gen-hi4t";
-/** project.json 的 slug：决定素材缓存目录 common/assets/scenes/<slug>/<sceneId>/ */
-const SLUG = "hi4-t-2nd-gen";
-/** project.json 相对仓库根的路径：脚本据此定位 scene-XX/asset/ 去同步素材缓存 */
-export const episodeProjectDir = `out/post/${PROJECT}`;
-export const episodeSlug = SLUG;
-/** 本期总页数 = project.json 的 scenes 条数；做一页加一页，两个地方要一起改 */
-const TOTAL = 4;
+/** 一期的项目文件夹名 + project.json slug */
+const S001 = { project: "001-2nd-gen-hi4t", slug: "hi4-t-2nd-gen" };
+const S002 = { project: "002-susp-lift", slug: "susp-lift" };
 
 /** 每期图文的 Studio 可预览 scene（顺序即页码） */
 export interface TemplateScene {
@@ -30,24 +29,46 @@ export interface TemplateScene {
   pageNo: number;
   total: number;
   doc: TemplateDoc;
+  /** out/post 下的项目文件夹名：拼 Studio 组合 id */
+  project: string;
+  /** 项目目录（相对仓库根）：render-template 据此同步素材 */
+  projectDir: string;
 }
 
-export const hi4tCoverTemplate: TemplateDoc = loadSceneTemplate(scene01, SLUG, "scene-01");
-export const hi4tP2DrawbacksTemplate: TemplateDoc = loadSceneTemplate(scene02, SLUG, "scene-02");
-export const hi4tP3MotorTemplate: TemplateDoc = loadSceneTemplate(scene03, SLUG, "scene-03");
-export const hi4tDualMotorTemplate: TemplateDoc = loadSceneTemplate(scene04, SLUG, "scene-04");
+const build = (
+  ep: { project: string; slug: string },
+  defs: { id: string; label: string; doc: TemplateDoc }[],
+): TemplateScene[] =>
+  defs.map((d, i) => ({
+    ...d,
+    pageNo: i + 1,
+    total: defs.length,
+    project: ep.project,
+    projectDir: `out/post/${ep.project}`,
+  }));
 
-export const hi4tScenes: TemplateScene[] = [
-  { id: "scene-01", label: "封面", pageNo: 1, total: TOTAL, doc: hi4tCoverTemplate },
-  { id: "scene-02", label: "单 P2 四缺点", pageNo: 2, total: TOTAL, doc: hi4tP2DrawbacksTemplate },
-  { id: "scene-03", label: "P3 电机三优点", pageNo: 3, total: TOTAL, doc: hi4tP3MotorTemplate },
-  { id: "scene-04", label: "双电机·灵魂与代价", pageNo: 4, total: TOTAL, doc: hi4tDualMotorTemplate },
-];
+export const hi4tScenes: TemplateScene[] = build(S001, [
+  { id: "scene-01", label: "封面", doc: loadSceneTemplate(scene01, S001.slug, "scene-01") },
+  { id: "scene-02", label: "单 P2 四缺点", doc: loadSceneTemplate(scene02, S001.slug, "scene-02") },
+  { id: "scene-03", label: "P3 电机三优点", doc: loadSceneTemplate(scene03, S001.slug, "scene-03") },
+  { id: "scene-04", label: "双电机·灵魂与代价", doc: loadSceneTemplate(scene04, S001.slug, "scene-04") },
+]);
+
+export const suspScenes: TemplateScene[] = build(S002, [
+  { id: "scene-01", label: "封面", doc: loadSceneTemplate(susp01, S002.slug, "scene-01") },
+  { id: "scene-02", label: "主销内倾角 KPI", doc: loadSceneTemplate(susp02, S002.slug, "scene-02") },
+  { id: "scene-03", label: "主销后倾角 Caster", doc: loadSceneTemplate(susp03, S002.slug, "scene-03") },
+  { id: "scene-04", label: "束角 Toe", doc: loadSceneTemplate(susp04, S002.slug, "scene-04") },
+  { id: "scene-05", label: "总结", doc: loadSceneTemplate(susp05, S002.slug, "scene-05") },
+]);
+
+/** Studio / render-template 共用的全量 scene 列表 */
+export const allScenes: TemplateScene[] = [...hi4tScenes, ...suspScenes];
 
 /**
- * Studio 组合 id 约定：`<post|video>-<项目文件夹名>-<sceneId>`，
+ * Studio 组合 id 约定：`post-<项目文件夹名>-<sceneId>`，
  * 例如 post-001-2nd-gen-hi4t-scene-01。
  * Remotion 的 id 只允许 字母/数字/汉字/连字符，所以不能写成 "post/001…/scene-01"。
  */
-export const templateCompositionId = (sceneId: string): string =>
-  `post-${PROJECT}-${sceneId}`;
+export const templateCompositionId = (project: string, sceneId: string): string =>
+  `post-${project}-${sceneId}`;

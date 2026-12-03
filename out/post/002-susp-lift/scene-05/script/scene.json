@@ -1,0 +1,142 @@
+{
+  "type": "template",
+  "elements": [
+    { "type": "chrome", "slot": "header", "data": "OVERLAND QUANT | TECH CHAT", "tracking": 0.4 },
+    { "type": "chrome", "slot": "pagenum" },
+
+    {
+      "type": "text",
+      "level": 1,
+      "data": "04 / CONCLUSION · 结论",
+      "position": [0.05, 0, 0.3, 3],
+      "style": "label",
+      "colorAngle": 90,
+      "colorA": "E60012",
+      "colorB": "FF5A63"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "升高买的是通过性\n几何校正买的是可控性",
+      "position": [0.3, 0, 1.35, 3],
+      "style": "h1",
+      "size": 118,
+      "verticalAligh": "center"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "先问店家一句：升高后，这三项你测不测？",
+      "position": [1.72, 0, 0.42, 3],
+      "style": "h2",
+      "size": 52,
+      "colorAngle": 90,
+      "colorA": "E60012",
+      "colorB": "FF5A63"
+    },
+
+    {
+      "type": "text",
+      "level": 1,
+      "data": "KPI ↓",
+      "position": [2.3, 0, 0.38, 0.95],
+      "style": "h1",
+      "size": 48,
+      "colorAngle": 90,
+      "colorA": "FF5A63",
+      "colorB": "E60012"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "回正变弱、手感变虚、制动扰动",
+      "position": [2.3, 0.95, 0.38, 2.05],
+      "style": "body",
+      "size": 34,
+      "verticalAligh": "center"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "CASTER ↓",
+      "position": [2.75, 0, 0.38, 0.95],
+      "style": "h1",
+      "size": 48,
+      "colorAngle": 90,
+      "colorA": "FF5A63",
+      "colorB": "E60012"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "高速发飘、回正变慢、制动点头",
+      "position": [2.75, 0.95, 0.38, 2.05],
+      "style": "body",
+      "size": 34,
+      "verticalAligh": "center"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "TOE ±",
+      "position": [3.2, 0, 0.38, 0.95],
+      "style": "h1",
+      "size": 48,
+      "colorAngle": 90,
+      "colorA": "FF5A63",
+      "colorB": "E60012"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "直线不稳、轮胎偏磨、跳动转向",
+      "position": [3.2, 0.95, 0.38, 2.05],
+      "style": "body",
+      "size": 34,
+      "verticalAligh": "center"
+    },
+
+    {
+      "type": "card",
+      "preset": "feature-column",
+      "cols": 2,
+      "rect": { "x": 105.6, "y": 2010, "w": 1384.8, "h": 640 },
+      "slotStyle": {
+        "index": { "size": 22 },
+        "label": { "size": 15 },
+        "title": { "size": 44 },
+        "body": { "size": 26 }
+      },
+      "data": [
+        {
+          "index": "01",
+          "label": "BEFORE",
+          "title": "升高前评估",
+          "body": "用途、载荷、轮胎尺寸、悬架结构（独立或硬桥）先确认，再选升高方案。"
+        },
+        {
+          "index": "02",
+          "label": "AFTER",
+          "title": "升高后测量",
+          "body": "KPI/SAI、caster、camber、toe、thrust angle 一项都别省。"
+        },
+        {
+          "index": "03",
+          "label": "CORRECT",
+          "title": "校正件",
+          "body": "偏心螺栓、可调上支臂、转向拉杆、panhard 杆按需更换，把几何找回来。"
+        },
+        {
+          "index": "04",
+          "label": "VERIFY",
+          "title": "复检与标定",
+          "body": "bump steer、传动轴角度、刹车油管、ESP/ADAS 标定后再路试。"
+        }
+      ]
+    },
+
+    { "type": "chrome", "slot": "footer" }
+  ],
+  "showGrid": false,
+  "showMargin": false
+}

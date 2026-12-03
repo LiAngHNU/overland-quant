@@ -29,7 +29,7 @@ import {
 } from "./nodes";
 import { pickStyle, resolvePreset, mergeStyle } from "./style";
 import { mergeCanvas, mergeColors, templateCanvas, templateColors } from "./theme";
-import { gridMetrics, safeRect } from "./templateTheme";
+import { gridMetrics, safeRect, textPositionRect } from "./templateTheme";
 import type { CanvasSpec, TemplateDoc, TemplateElement, TextElement } from "./types";
 
 /** 图层：底图在最下，页眉页码最上 */
@@ -43,14 +43,27 @@ const LAYER: Record<string, number> = {
   chrome: 6,
 };
 
-/** 没写 span/rect 的文本块按「几行字」估高，沿安全区从上往下流式排 */
+/** 没写 span/rect 的旧文本块按「几行字」估高，沿安全区从上往下流式排 */
 function flowHeight(el: TextElement, canvas: CanvasSpec): number {
   const st = mergeStyle(resolvePreset(el.style ?? "body"), pickStyle(el));
   const size = st.size ?? 40;
   const lh = st.lineHeight ?? 1.2;
-  const lines = el.data.reduce((n, r) => n + String(r.text ?? "").split("\n").length, 0) || 1;
-  return Math.round(size * lh * lines);
+  const data = el.data as unknown;
+  const lines =
+    typeof data === "string"
+      ? data.split("\n").length
+      : (data as { text?: string }[]).reduce((n, r) => n + String(r.text ?? "").split("\n").length, 0);
+  return Math.round(size * lh * (lines || 1));
 }
+
+const isContractText = (el: TemplateElement): el is TextElement & { data: string } =>
+  el.type === "text" && typeof (el as { data?: unknown }).data === "string";
+
+/** text 用 level（越小越靠上 → 排序取负，越靠后画越压上）；其它层沿用 z（大的在上） */
+const stackOf = (el: TemplateElement): number =>
+  el.type === "text"
+    ? -(((el as TextElement).level ?? (el as { z?: number }).z) ?? 0)
+    : ((el as { z?: number }).z ?? 0);
 
 export const TemplateLayout: React.FC<{ page: TemplateDoc; pageNo: number; total: number }> = ({
   page,
@@ -69,9 +82,13 @@ export const TemplateLayout: React.FC<{ page: TemplateDoc; pageNo: number; total
   const placed = page.elements.map((el, i) => {
     let rect;
     if (el.type === "text" && !el.span && !el.rect) {
-      const h = flowHeight(el, canvas);
-      rect = { x: sr.x, y: flowY, w: sr.w, h };
-      flowY = rect.y + rect.h + m.gutter;
+      if (isContractText(el) && Array.isArray(el.position)) {
+        rect = textPositionRect(el.position, m);
+      } else {
+        const h = flowHeight(el, canvas);
+        rect = { x: sr.x, y: flowY, w: sr.w, h };
+        flowY = rect.y + rect.h + m.gutter;
+      }
     } else {
       rect = rectOf(el, m, canvas);
     }
@@ -81,7 +98,7 @@ export const TemplateLayout: React.FC<{ page: TemplateDoc; pageNo: number; total
   placed.sort(
     (a, b) =>
       (LAYER[a.el.type] ?? 9) - (LAYER[b.el.type] ?? 9) ||
-      (((a.el as { z?: number }).z ?? 0) - ((b.el as { z?: number }).z ?? 0)) ||
+      stackOf(a.el) - stackOf(b.el) ||
       a.i - b.i,
   );
 

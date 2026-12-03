@@ -20,6 +20,8 @@ import type {
   ImageElement,
   Rect,
   ShapeData,
+  TextElement,
+  TextElementFields,
   TextStyleProps,
 } from "./types";
 
@@ -186,10 +188,18 @@ export function resolveText(
   const tf: string[] = [];
   if (st.rotate) tf.push(`rotate(${st.rotate}deg)`);
   if (skew) tf.push(`skewX(${skew}deg)`);
+  if (st.stretchX !== undefined && st.stretchX !== 1) tf.push(`scaleX(${st.stretchX})`);
   if (st.stretchY && st.stretchY !== 1) tf.push(`scaleY(${st.stretchY})`);
   if (tf.length) {
     css.transform = tf.join(" ");
-    css.transformOrigin = "left top";
+    css.transformOrigin =
+      st.stretchX !== undefined
+        ? st.align === "center"
+          ? "center top"
+          : st.align === "right"
+            ? "right top"
+            : "left top"
+        : "left top";
     css.display = "inline-block";
   }
 
@@ -210,7 +220,7 @@ export function resolveText(
     css.color = solid;
   }
 
-  const lines = [st.underline && "underline", st.lineThrough && "line-through"].filter(Boolean);
+  const lines = [st.underline && "underline", st.overline && "overline", st.lineThrough && "line-through"].filter(Boolean);
   if (lines.length) {
     css.textDecorationLine = lines.join(" ") as CSSProperties["textDecorationLine"];
     css.textDecorationColor = resolveColor(st.underlineColor, colors, glyphColor);
@@ -233,6 +243,78 @@ export function resolveText(
     : undefined;
 
   return { css, box, glyphColor };
+}
+
+// ── 新 text 契约（TextElementFields / 预设引用） ──
+
+const HEX_ONLY = /^[0-9a-fA-F]{3,8}$/;
+
+/** 契约里的颜色是「不带 # 的十六进制」，补齐 #；#fff / rgba() 这类已带前缀的原样透传 */
+export function hexColor(v: string | undefined): string | undefined {
+  if (!v) return undefined;
+  return HEX_ONLY.test(v) ? `#${v}` : v;
+}
+
+/** 「思源黑粗 / 思源黑体」这类叫法统一落到字体门实际加载的 Noto Sans SC */
+export function fontFamilyOf(font: string | undefined, fallback: string): string {
+  if (!font) return fallback;
+  if (/思源|Noto|Source Han/i.test(font) && /黑|Sans/i.test(font)) return "'Noto Sans SC'";
+  return font;
+}
+
+export interface ContractTextStyle {
+  style: TextStyleProps;
+  /** 字宽/字高（契约 ratio）；渲染层据此做 scaleX */
+  ratio: number;
+  subscript?: "UP" | "DN";
+}
+
+/**
+ * 新 text 元素 → TextStyleProps。
+ * 有 style 时从预设起步，只覆盖写了的新契约字段；没写 style 时按契约把字段填全。
+ */
+export function contractTextStyle(el: TextElement): ContractTextStyle {
+  const f = el as Partial<TextElementFields> & { style?: string };
+  const base = f.style ? resolvePreset(f.style) : {};
+  const over: TextStyleProps = {};
+
+  if (f.font !== undefined) over.font = fontFamilyOf(f.font, base.font ?? "");
+  if (f.size !== undefined) over.size = f.size;
+  if (f.bold !== undefined) over.bold = f.bold;
+  if (f.italic !== undefined) over.italic = f.italic;
+  if (f.horizonAlign !== undefined) over.align = f.horizonAlign;
+  if (f.verticalAligh !== undefined) {
+    over.verticalAlign = f.verticalAligh === "center" ? "middle" : f.verticalAligh;
+  }
+  if (f.line !== undefined) {
+    over.underline = f.line === "LOW";
+    over.overline = f.line === "UPP";
+    over.lineThrough = f.line === "DEL";
+  }
+  if (f.colorA !== undefined || f.colorB !== undefined) {
+    const a = hexColor(f.colorA);
+    const b = hexColor(f.colorB) ?? a;
+    if (a && b && a.toLowerCase() === b.toLowerCase()) {
+      over.color = a;
+      // 预设里 metal:true 会盖过纯色，这里显式关掉才能真的填成纯色
+      over.metal = false;
+    } else if (a && b) over.gradient = { angle: 180 - (f.colorAngle ?? 0), stops: [a, b] };
+  }
+  if (f.transpA !== undefined || f.transpB !== undefined) {
+    const a = f.transpA ?? 1;
+    const b = f.transpB ?? a;
+    if (a !== 1 || b !== 1) over.fade = { angle: 180 - (f.transpAngle ?? 0), from: a, to: b };
+  }
+  if (f.highlight !== undefined) over.bg = hexColor(f.highlight);
+  if (f.outline !== undefined) {
+    const size = f.size ?? base.size ?? 40;
+    over.stroke = { color: hexColor(f.outline) ?? "#FFFFFF", width: Math.max(2, Math.round(size * 0.035)) };
+  }
+
+  const ratio = f.ratio ?? base.stretchX ?? 1;
+  if (ratio !== 1) over.stretchX = ratio;
+
+  return { style: mergeStyle<TextStyleProps>(base, over), ratio, subscript: f.subscript };
 }
 
 // ── 形状 ──
