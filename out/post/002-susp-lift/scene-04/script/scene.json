@@ -17,7 +17,7 @@
     {
       "type": "text",
       "level": 1,
-      "data": "束角会变",
+      "data": "束角变化",
       "position": [0.28, 0, 0.85, 1.35],
       "style": "h1",
       "size": 150
@@ -25,7 +25,7 @@
     {
       "type": "text",
       "level": 1,
-      "data": "而且会乱变",
+      "data": "更加致命",
       "position": [0.28, 1.35, 0.85, 1.65],
       "style": "h1",
       "size": 150,
@@ -36,10 +36,10 @@
     {
       "type": "text",
       "level": 1,
-      "data": "转向拉杆与摆臂角度一变，静态前束和跳动转向一起改。",
-      "position": [1.15, 0, 0.42, 3],
-      "style": "body",
-      "size": 36
+      "data": "原厂前束以「分」计，轻微偏差就改写驾驶感受。",
+      "position": [1.0, 0, 0.42, 3],
+      "style": "h1",
+      "size": 54
     },
 
     {
@@ -51,11 +51,81 @@
     },
 
     {
+      "type": "shape",
+      "shape": "line",
+      "rect": { "x": 82.5, "y": 1480, "w": 300, "h": 2 },
+      "data": { "fill": "rgba(255,255,255,0.65)", "thickness": 2, "angle": 90 }
+    },
+    {
+      "type": "shape",
+      "shape": "line",
+      "rect": { "x": 82.5, "y": 1480, "w": 300, "h": 2 },
+      "data": { "fill": { "role": "secondary", "level": "light" }, "thickness": 7, "angle": 102, "opacity": 0.95 }
+    },
+    {
+      "type": "shape",
+      "shape": "ring",
+      "rect": { "x": 220.5, "y": 1469, "w": 24, "h": 24 },
+      "data": { "stroke": { "color": "rgba(255,255,255,0.75)", "width": 3 }, "thickness": 3 }
+    },
+    {
+      "type": "shape",
+      "shape": "line",
+      "rect": { "x": 226.5, "y": 1527.5, "w": 118.6, "h": 2 },
+      "data": { "fill": "rgba(255,255,255,0.6)", "thickness": 1.5, "angle": -138.2 }
+    },
+    {
       "type": "text",
       "level": 1,
-      "data": "静态前束",
+      "data": "前束角 TOE 5′",
+      "rect": { "x": 320, "y": 1560, "w": 220, "h": 48 },
+      "size": 28,
+      "bold": true,
+      "colorA": "F4F7FA",
+      "colorB": "F4F7FA",
+      "highlight": "rgba(10,12,16,0.78)"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "原厂 5′ · 图示已放大",
+      "rect": { "x": 320, "y": 1616, "w": 340, "h": 36 },
+      "size": 24,
+      "colorA": "9AA1AA",
+      "colorB": "9AA1AA",
+      "highlight": "rgba(10,12,16,0.72)"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "转向拉杆",
+      "rect": { "x": 1300, "y": 1250, "w": 200, "h": 48 },
+      "size": 28,
+      "bold": true,
+      "colorA": "F4F7FA",
+      "colorB": "F4F7FA",
+      "highlight": "rgba(10,12,16,0.78)"
+    },
+    {
+      "type": "shape",
+      "shape": "line",
+      "rect": { "x": 1317.7, "y": 1328.1, "w": 76.5, "h": 2 },
+      "data": { "fill": "rgba(255,255,255,0.6)", "thickness": 1.5, "angle": 97.5 }
+    },
+    {
+      "type": "shape",
+      "shape": "ring",
+      "rect": { "x": 1340.8, "y": 1367.1, "w": 18, "h": 18 },
+      "data": { "stroke": { "color": "rgba(255,255,255,0.85)", "width": 2.5 }, "thickness": 2.5 }
+    },
+
+    {
+      "type": "text",
+      "level": 1,
+      "data": "静态束角变化",
       "position": [3.6, 0, 0.2, 1.45],
       "style": "micro",
+      "size": 48,
       "colorAngle": 90,
       "colorA": "E60012",
       "colorB": "FF5A63"
@@ -63,17 +133,18 @@
     {
       "type": "text",
       "level": 1,
-      "data": "升高后转向拉杆的有效长度与角度改变，前轮可能内八或外八。",
+      "data": "拉杆有效长度一变，前束就偏大或偏小；好在静态值能调，松开锁紧螺母旋转拉杆即可拉回。",
       "position": [3.8, 0, 0.42, 1.45],
       "style": "body",
-      "size": 28
+      "size": 32
     },
     {
       "type": "text",
       "level": 1,
-      "data": "跳动转向 / bump steer",
+      "data": "动态束角变化",
       "position": [3.6, 1.55, 0.2, 1.45],
       "style": "micro",
+      "size": 48,
       "colorAngle": 90,
       "colorA": "E60012",
       "colorB": "FF5A63"
@@ -81,10 +152,10 @@
     {
       "type": "text",
       "level": 1,
-      "data": "悬架压缩/回弹时 toe 随行程变化，直线行驶时车轮自己左右摆。",
+      "data": "侧倾、压坎时束角随行程变：过弯 toe-in / toe-out 被放大，车轮上下跳车头自己跑方向，就是 bump steer。",
       "position": [3.8, 1.55, 0.42, 1.45],
       "style": "body",
-      "size": 28
+      "size": 32
     },
 
     {
@@ -93,45 +164,45 @@
       "cols": 4,
       "rect": { "x": 105.6, "y": 2170, "w": 1384.8, "h": 480 },
       "slotStyle": {
-        "index": { "size": 20 },
-        "label": { "size": 14 },
-        "title": { "size": 38 },
-        "body": { "size": 24 },
-        "value": { "size": 32 },
-        "valueLabel": { "size": 14 }
+        "index": { "size": 22 },
+        "label": { "size": 15 },
+        "title": { "size": 40 },
+        "body": { "size": 26 },
+        "value": { "size": 36 },
+        "valueLabel": { "size": 15 }
       },
       "data": [
         {
           "index": "01",
-          "label": "STRAIGHT",
-          "title": "直线不稳",
-          "body": "toe-out 会让车抢方向，toe-in 过多则转向迟钝；高速需要频繁修正。",
-          "value": "抢方向",
-          "valueLabel": "TOE ANGLE"
+          "label": "TOE-IN · STRAIGHT",
+          "title": "直线 Toe-In",
+          "body": "前轮向内拖，转向发沉、回正慢；胎面内侧磨出羽状，越拖越费胎。",
+          "value": "转向迟钝",
+          "valueLabel": "STRAIGHT TOE-IN"
         },
         {
           "index": "02",
-          "label": "TIRE WEAR",
-          "title": "轮胎偏磨",
-          "body": "前束错误会磨出羽状、锯齿状胎面；升高的 AT 胎更贵，别拿轮胎试错。",
-          "value": "偏磨加剧",
-          "valueLabel": "FEATHER WEAR"
+          "label": "TOE-OUT · STRAIGHT",
+          "title": "直线 Toe-Out",
+          "body": "车轮互相向外拽，方向盘抢手；高速要不停修正，胎面外侧磨出锯齿。",
+          "value": "高速发飘",
+          "valueLabel": "STRAIGHT TOE-OUT"
         },
         {
           "index": "03",
-          "label": "BUMP STEER",
-          "title": "跳动转向",
-          "body": "过坎、压弯时 toe 随行程变化，方向盘抖动；硬桥车还可能诱发死亡抖动。",
-          "value": "动态乱变",
-          "valueLabel": "BUMP STEER"
+          "label": "TOE-IN · CORNER",
+          "title": "弯中 Toe-In",
+          "body": "入弯外侧轮束角被推大，车头指向变钝、推头加重，弯心只能收油。",
+          "value": "入弯推头",
+          "valueLabel": "CORNER TOE-IN"
         },
         {
           "index": "04",
-          "label": "ESP / ADAS",
-          "title": "传感器失准",
-          "body": "方向盘角度与实际行驶方向不一致，ESP/ADAS 可能误判，需要重新标定。",
-          "value": "需要标定",
-          "valueLabel": "CALIBRATION"
+          "label": "TOE-OUT · CORNER",
+          "title": "弯中 Toe-Out",
+          "body": "弯中外侧轮 toe-out 放大，后轴跟着躁动，车尾不安分、要反复修方向。",
+          "value": "车尾躁动",
+          "valueLabel": "CORNER TOE-OUT"
         }
       ]
     },
@@ -139,7 +210,7 @@
     {
       "type": "text",
       "level": 1,
-      "data": "硬桥车还要看 panhard 杆角度；升高后先做 bump steer 测试，再谈四轮定位。",
+      "data": "静态能调回来，动态只能靠几何设计兜住；升高前先问：bump steer 测不测？",
       "position": [5.72, 0, 0.26, 2.8],
       "style": "label",
       "size": 26

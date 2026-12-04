@@ -4,12 +4,12 @@
     { "type": "chrome", "slot": "header", "data": "OVERLAND QUANT | TECH CHAT", "tracking": 0.4 },
 
     { "type": "shape", "shape": "rect", "rect": { "x": 0, "y": 0, "w": 10, "h": 3366 }, "data": { "fill": "#E60012" } },
-    { "type": "shape", "shape": "rect", "rect": { "x": 105.6, "y": 852, "w": 190, "h": 6 }, "data": { "fill": "#E60012" } },
+    { "type": "shape", "shape": "rect", "rect": { "x": 105.6, "y": 1034, "w": 190, "h": 6 }, "data": { "fill": "#E60012" } },
 
     {
       "type": "image",
       "data": "asset/asset-01.png",
-      "rect": { "x": 129.6, "y": 977.35, "w": 1360.8, "h": 1360.8 },
+      "rect": { "x": 129.6, "y": 1159.7, "w": 1360.8, "h": 1360.8 },
       "fit": "cover",
       "feather": { "top": 180, "bottom": 180 }
     },
@@ -17,8 +17,8 @@
     {
       "type": "text",
       "level": 4,
-      "data": "02",
-      "position": [4.75, 2.15, 1.2, 0.85],
+      "data": "SUSP",
+      "position": [5.2, 2.15, 1.2, 0.85],
       "style": "h1",
       "size": 360,
       "horizonAlign": "right",
@@ -34,10 +34,19 @@
     {
       "type": "text",
       "level": 1,
-      "data": "悬架升高",
-      "position": [0.1, 0, 0.49, 2.0],
+      "data": "  &",
+      "position": [0.65, 0.25, 1.65, 1.5],
       "style": "h1",
-      "size": 200,
+      "size": 300,
+      "verticalAligh": "center"
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "软桥悬架升高",
+      "position": [0.55, 0, 0.49, 3.0],
+      "style": "h1",
+      "size": 160,
       "verticalAligh": "bottom",
       "colorA": "E60012",
       "colorB": "E60012"
@@ -45,19 +54,10 @@
     {
       "type": "text",
       "level": 1,
-      "data": "  &",
-      "position": [0.1, 1.716, 0.44, 0.9],
-      "style": "h1",
-      "size": 165,
-      "verticalAligh": "bottom"
-    },
-    {
-      "type": "text",
-      "level": 1,
       "data": "四轮定位",
-      "position": [0.5, 1.0, 0.75, 3.0],
+      "position": [0.95, 1.0, 0.75, 3.0],
       "style": "h1",
-      "size": 200,
+      "size": 160,
       "verticalAligh": "bottom",
       "colorA": "E60012",
       "colorB": "E60012"
@@ -66,7 +66,7 @@
       "type": "text",
       "level": 1,
       "data": "3个角度 判断改装店",
-      "position": [1.42, 0, 0.2, 3.0],
+      "position": [1.87, 0, 0.2, 3.0],
       "style": "h2",
       "size": 84,
       "verticalAligh": "bottom"
@@ -75,9 +75,9 @@
       "type": "text",
       "level": 1,
       "data": "是否专业",
-      "position": [1.42, 1.75, 0.2, 3.0],
+      "position": [1.87, 1.625, 0.2, 2.5],
       "style": "h2",
-      "size": 108,
+      "size": 96,
       "verticalAligh": "bottom",
       "colorA": "000000",
       "colorB": "000000",
@@ -87,7 +87,7 @@
       "type": "text",
       "level": 1,
       "data": "主销内倾角 | KPI\n主销后倾角 | CASTER\n前束角         | TOE",
-      "position": [4.35, 0, 0.4, 3],
+      "position": [4.8, 0, 0.4, 3],
       "style": "lead",
       "size": 72
     },

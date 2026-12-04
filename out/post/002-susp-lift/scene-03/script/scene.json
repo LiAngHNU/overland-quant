@@ -36,10 +36,10 @@
     {
       "type": "text",
       "level": 1,
-      "data": "悬架下摆让主销轴线更接近铅垂，机械拖距随之缩短。",
-      "position": [1.15, 0, 0.42, 3],
-      "style": "body",
-      "size": 36
+      "data": "升高后上球头前移，下球头不变，主销轴线更接近垂直。",
+      "position": [1.0, 0, 0.42, 3],
+      "style": "h1",
+      "size": 54
     },
 
     {
@@ -77,14 +77,15 @@
     {
       "type": "shape",
       "shape": "line",
-      "rect": { "x": 800.4, "y": 2159, "w": 197, "h": 2 },
+      "rect": { "x": 890, "y": 2159, "w": 107, "h": 2 },
       "data": { "fill": "rgba(255,255,255,0.45)", "thickness": 1 }
     },
     {
       "type": "text",
       "level": 1,
       "data": "CASTER 4.0°",
-      "rect": { "x": 550.4, "y": 2140, "w": 330, "h": 58 },
+      "rect": { "x": 550.4, "y": 2140, "w": 470, "h": 58 },
+      "style": "h1",
       "size": 60,
       "colorAngle": 0,
       "colorA": "E60012",
@@ -95,9 +96,103 @@
     {
       "type": "text",
       "level": 1,
-      "data": "它是什么",
+      "data": "上控制臂",
+      "rect": { "x": 800, "y": 1040, "w": 240, "h": 48 },
+      "size": 28,
+      "bold": true,
+      "colorA": "F4F7FA",
+      "colorB": "F4F7FA",
+      "highlight": "rgba(10,12,16,0.78)"
+    },
+    {
+      "type": "shape",
+      "shape": "line",
+      "rect": { "x": 889.1, "y": 1101.9, "w": 177.9, "h": 2 },
+      "data": { "fill": "rgba(255,255,255,0.6)", "thickness": 1.5, "angle": 25.9 }
+    },
+    {
+      "type": "shape",
+      "shape": "ring",
+      "rect": { "x": 1057.1, "y": 1136.7, "w": 18, "h": 18 },
+      "data": { "stroke": { "color": "rgba(255,255,255,0.85)", "width": 2.5 }, "thickness": 2.5 }
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "减震器",
+      "rect": { "x": 1140, "y": 1705, "w": 200, "h": 48 },
+      "size": 28,
+      "bold": true,
+      "colorA": "F4F7FA",
+      "colorB": "F4F7FA",
+      "highlight": "rgba(10,12,16,0.78)"
+    },
+    {
+      "type": "shape",
+      "shape": "line",
+      "rect": { "x": 1058.4, "y": 1703.3, "w": 85.5, "h": 2 },
+      "data": { "fill": "rgba(255,255,255,0.6)", "thickness": 1.5, "angle": -144.6 }
+    },
+    {
+      "type": "shape",
+      "shape": "ring",
+      "rect": { "x": 1050.0, "y": 1665.3, "w": 18, "h": 18 },
+      "data": { "stroke": { "color": "rgba(255,255,255,0.85)", "width": 2.5 }, "thickness": 2.5 }
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "羊角",
+      "rect": { "x": 790, "y": 1770, "w": 180, "h": 48 },
+      "size": 28,
+      "bold": true,
+      "colorA": "F4F7FA",
+      "colorB": "F4F7FA",
+      "highlight": "rgba(10,12,16,0.78)"
+    },
+    {
+      "type": "shape",
+      "shape": "line",
+      "rect": { "x": 850.4, "y": 1819.6, "w": 82.8, "h": 2 },
+      "data": { "fill": "rgba(255,255,255,0.6)", "thickness": 1.5, "angle": 39.9 }
+    },
+    {
+      "type": "shape",
+      "shape": "ring",
+      "rect": { "x": 921.4, "y": 1843.9, "w": 18, "h": 18 },
+      "data": { "stroke": { "color": "rgba(255,255,255,0.85)", "width": 2.5 }, "thickness": 2.5 }
+    },
+    {
+      "type": "text",
+      "level": 1,
+      "data": "下控制臂",
+      "rect": { "x": 1150, "y": 2140, "w": 240, "h": 48 },
+      "size": 28,
+      "bold": true,
+      "colorA": "F4F7FA",
+      "colorB": "F4F7FA",
+      "highlight": "rgba(10,12,16,0.78)"
+    },
+    {
+      "type": "shape",
+      "shape": "line",
+      "rect": { "x": 1217.9, "y": 2100.6, "w": 144.0, "h": 2 },
+      "data": { "fill": "rgba(255,255,255,0.6)", "thickness": 1.5, "angle": -60.1 }
+    },
+    {
+      "type": "shape",
+      "shape": "ring",
+      "rect": { "x": 1321.4, "y": 2022.4, "w": 18, "h": 18 },
+      "data": { "stroke": { "color": "rgba(255,255,255,0.85)", "width": 2.5 }, "thickness": 2.5 }
+    },
+
+    {
+      "type": "text",
+      "level": 1,
+      "data": "何为主销后倾角",
       "position": [1.68, 0, 0.22, 1.1],
       "style": "micro",
+      "size": 48,
       "colorAngle": 90,
       "colorA": "E60012",
       "colorB": "FF5A63"
@@ -116,6 +211,7 @@
       "data": "升高后为什么变小",
       "position": [2.52, 0, 0.22, 1.1],
       "style": "micro",
+      "size": 48,
       "colorAngle": 90,
       "colorA": "E60012",
       "colorB": "FF5A63"
@@ -123,7 +219,7 @@
     {
       "type": "text",
       "level": 1,
-      "data": "摆臂在 droop 位置改变了几何，主销后倾角减小；左右不一致还会直接导致跑偏。",
+      "data": "升高后上下摆臂下摆，改变悬架几何，主销后倾角减小；左右不一致还会直接导致跑偏。",
       "position": [2.74, 0, 0.55, 1.1],
       "style": "body",
       "size": 32
@@ -134,6 +230,7 @@
       "data": "怎么校正",
       "position": [3.36, 0, 0.22, 1.1],
       "style": "micro",
+      "size": 48,
       "colorAngle": 90,
       "colorA": "E60012",
       "colorB": "FF5A63"
@@ -141,7 +238,7 @@
     {
       "type": "text",
       "level": 1,
-      "data": "可调上支臂或偏心螺栓调整主销后倾；左右必须同时测，必要时重新定位副车架。",
+      "data": "原厂下支臂，前偏心螺丝内旋，后偏心螺丝外旋，可在一定范围内，修复后倾角。",
       "position": [3.58, 0, 0.42, 1.1],
       "style": "body",
       "size": 32
@@ -175,14 +272,6 @@
           "body": "出弯松手后方向盘回正力不足，转向手感变轻；左右 caster 不等会持续向一侧跑。",
           "value": "回正不足",
           "valueLabel": "CASTER TRAIL"
-        },
-        {
-          "index": "03",
-          "label": "BRAKE DIVE",
-          "title": "制动点头",
-          "body": "升高改变 anti-dive 几何，急刹时点头更大，caster 的动态变化更明显，车身姿态更难控。",
-          "value": "姿态变差",
-          "valueLabel": "ANTI-DIVE"
         }
       ]
     },

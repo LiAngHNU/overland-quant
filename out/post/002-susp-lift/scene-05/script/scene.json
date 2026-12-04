@@ -5,6 +5,15 @@
     { "type": "chrome", "slot": "pagenum" },
 
     {
+      "type": "image",
+      "data": "asset/asset-01.png",
+      "rect": { "x": 930.4, "y": 454.4, "w": 560, "h": 1556 },
+      "fit": "cover",
+      "position": "center",
+      "feather": { "left": 187, "right": 120, "top": 60, "bottom": 100 }
+    },
+
+    {
       "type": "text",
       "level": 1,
       "data": "04 / CONCLUSION · 结论",
@@ -17,7 +26,7 @@
     {
       "type": "text",
       "level": 1,
-      "data": "升高买的是通过性\n几何校正买的是可控性",
+      "data": "能调节 ≠ 能复原",
       "position": [0.3, 0, 1.35, 3],
       "style": "h1",
       "size": 118,
@@ -26,10 +35,10 @@
     {
       "type": "text",
       "level": 1,
-      "data": "先问店家一句：升高后，这三项你测不测？",
+      "data": "升高前先想清楚：\n        这些变化你能接受吗？",
       "position": [1.72, 0, 0.42, 3],
       "style": "h2",
-      "size": 52,
+      "size": 72,
       "colorAngle": 90,
       "colorA": "E60012",
       "colorB": "FF5A63"
@@ -49,7 +58,7 @@
     {
       "type": "text",
       "level": 1,
-      "data": "回正变弱、手感变虚、制动扰动",
+      "data": "回正变弱、手感变虚",
       "position": [2.3, 0.95, 0.38, 2.05],
       "style": "body",
       "size": 34,
@@ -69,7 +78,7 @@
     {
       "type": "text",
       "level": 1,
-      "data": "高速发飘、回正变慢、制动点头",
+      "data": "高速发飘、回正变慢",
       "position": [2.75, 0.95, 0.38, 2.05],
       "style": "body",
       "size": 34,
@@ -89,7 +98,7 @@
     {
       "type": "text",
       "level": 1,
-      "data": "直线不稳、轮胎偏磨、跳动转向",
+      "data": "直线不稳、跳动转向",
       "position": [3.2, 0.95, 0.38, 2.05],
       "style": "body",
       "size": 34,
@@ -110,27 +119,27 @@
       "data": [
         {
           "index": "01",
-          "label": "BEFORE",
-          "title": "升高前评估",
-          "body": "用途、载荷、轮胎尺寸、悬架结构（独立或硬桥）先确认，再选升高方案。"
+          "label": "NOT A RESET",
+          "title": "可调不等于复原",
+          "body": "偏心件只能把数值拉回范围，恢复不了出厂状态；原厂调节行程有限，拧到极限也未必够。"
         },
         {
           "index": "02",
-          "label": "AFTER",
-          "title": "升高后测量",
-          "body": "KPI/SAI、caster、camber、toe、thrust angle 一项都别省。"
+          "label": "COUPLING",
+          "title": "角度互相耦合",
+          "body": "动前束会带 camber，改 caster 又牵动 KPI 与拖距；四个角度是一套系统，不能单独修。"
         },
         {
           "index": "03",
-          "label": "CORRECT",
-          "title": "校正件",
-          "body": "偏心螺栓、可调上支臂、转向拉杆、panhard 杆按需更换，把几何找回来。"
+          "label": "SHOP LEVEL",
+          "title": "店家水平不一",
+          "body": "有定位仪不等于会调：偏心件装反、扭矩不对、跳过 bump steer 测试的店并不少。"
         },
         {
           "index": "04",
-          "label": "VERIFY",
-          "title": "复检与标定",
-          "body": "bump steer、传动轴角度、刹车油管、ESP/ADAS 标定后再路试。"
+          "label": "THINK TWICE",
+          "title": "升高要慎重",
+          "body": "先明确用途与载荷再定升高量；能不动几何就别动，动了就留出复检与二次调校的余地。"
         }
       ]
     },
